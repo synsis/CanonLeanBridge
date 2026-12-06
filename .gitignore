@@ -1,0 +1,10 @@
+.lake/
+_upstream/
+*.olean
+*.ilean
+*.c
+*.o
+*.log
+__pycache__/
+*.pyc
+.DS_Store
