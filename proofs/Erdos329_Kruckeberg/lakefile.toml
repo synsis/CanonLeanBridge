@@ -1,0 +1,12 @@
+name = "Erdos329_Kruckeberg"
+defaultTargets = ["Bridge_Erdos329_Kruckeberg"]
+platformIndependent = true
+
+[[require]]
+name = "arxiv-2104-12711"
+git = "https://github.com/google-deepmind/formal-papers-2021.git"
+subDir = "arxiv/2104.12711"
+rev = "d4ca9d07245d647a7eda14468002f2cd8b870042"
+
+[[lean_lib]]
+name = "Bridge_Erdos329_Kruckeberg"
