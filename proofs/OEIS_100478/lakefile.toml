@@ -1,0 +1,11 @@
+name = "OEIS_100478"
+defaultTargets = ["Bridge_OEIS_100478"]
+platformIndependent = true
+
+[[require]]
+name = "PaperLib"
+git = "https://github.com/google-deepmind/formal-papers.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Bridge_OEIS_100478"
