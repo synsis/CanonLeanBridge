@@ -23,3 +23,4 @@ cd "$WORK_DIR"
 lake exe cache get
 lake build OAI.Combinatorics.CliqueFree.Main
 lake env lean "$SCRIPT_DIR/Bridge_Erdos802.lean"
+lake env lean "$SCRIPT_DIR/Bridge_Erdos802_Alon.lean"

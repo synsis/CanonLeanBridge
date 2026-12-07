@@ -1,8 +1,8 @@
-# Certified Closure: Erdős Problem #802 (and 3 Classical Variants)
+# Certified Closure: Erdős Problem #802 (All 5 Theorems: Main Conjecture + 4 Classical Variants)
 
 ## 1. Target Problems Solved
 
-All four target theorems below are unlinked `by sorry` statements in [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures) at commit `e1528c85e79cbeb98f16943eeef9079c068c79e7`:
+All five target theorems below are unlinked `by sorry` statements in [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures) at commit `e1528c85e79cbeb98f16943eeef9079c068c79e7`:
 
 | Target Declaration | Status Tag at Pinned SHA | Exact Source Link | Our Certified Theorem |
 | :--- | :--- | :--- | :--- |
@@ -10,6 +10,7 @@ All four target theorems below are unlinked `by sorry` statements in [`google-de
 | `Erdos802.erdos_802.variants.r_eq_three` (AKS 1980) | `research solved, AMS 5` (`sorry`) | [`ErdosProblems/802.lean#L94-L97`](https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/ErdosProblems/802.lean#L94-L97) | `LeanHarvest.Erdos802Bridge.erdos_802_r_eq_three` |
 | `Erdos802.erdos_802.variants.aeks` (AEKS 1981) | `research solved, AMS 5` (`sorry`) | [`ErdosProblems/802.lean#L64-L67`](https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/ErdosProblems/802.lean#L64-L67) | `LeanHarvest.Erdos802Bridge.erdos_802_aeks` |
 | `Erdos802.erdos_802.variants.shearer` (Shearer 1995) | `research solved, AMS 5` (`sorry`) | [`ErdosProblems/802.lean#L80-L84`](https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/ErdosProblems/802.lean#L80-L84) | `LeanHarvest.Erdos802Bridge.erdos_802_shearer` |
+| `Erdos802.erdos_802.variants.alon` (Alon 1996) | `research solved, AMS 5` (`sorry`) | [`ErdosProblems/802.lean#L105-L108`](https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/ErdosProblems/802.lean#L105-L108) | `LeanHarvest.Erdos802AlonBridge.erdos_802_alon` |
 
 Target definition reproduced verbatim:
 - `SimpleGraph.averageDegree : ℚ` — [`FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Degrees.lean#L35-L36`](https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Degrees.lean#L35-L36)
@@ -34,7 +35,7 @@ Target definition reproduced verbatim:
 | Core dense-graph bound (`r ≥ 4`, `d ≥ 2`) | [`openai/math`](https://github.com/openai/math) (`231fff3d`) | [`OAI/Combinatorics/CliqueFree/Main.lean#L22-L27`](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Combinatorics/CliqueFree/Main.lean#L22-L27) (`OAI.CliqueFreeLog.logarithmic_independence_bound`) | Supplies the main logarithmic independence bound for `4 ≤ r` and `2 ≤ averageDegree G` |
 | Upstream average-degree definition | [`openai/math`](https://github.com/openai/math) (`231fff3d`) | [`OAI/Combinatorics/CliqueFree/Model.lean#L7-L9`](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Combinatorics/CliqueFree/Model.lean#L7-L9) (`OAI.CliqueFreeLog.averageDegree`) | Defines average degree as `2 * G.edgeFinset.card / Fintype.card V : ℝ` |
 | Graph handshaking & clique monotonicity | [`mathlib4`](https://github.com/leanprover-community/mathlib4) (`d13f23b7`) | `SimpleGraph.sum_degrees_eq_twice_card_edges`, `SimpleGraph.CliqueFree.mono`, `SimpleGraph.IsIndepSet.card_le_indepNum` | Bridges degree sums to edge counts and transports `CliqueFree r` to `CliqueFree (max r 4)` |
-| Definition transport, missing regimes & variants | **This repo** ([`Bridge_Erdos802.lean`](./Bridge_Erdos802.lean)) | `fcAverageDegree_eq_oai`, `sparse_indepNum_ge`, `erdos_802`, `erdos_802_r_eq_three`, `erdos_802_aeks`, `erdos_802_shearer` | Connects the two incompatible interfaces and proves all missing regimes (`r < 4`, `d < 2`) and 3 classical variants |
+| Definition transport, missing regimes & variants | **This repo** ([`Bridge_Erdos802.lean`](./Bridge_Erdos802.lean), [`Bridge_Erdos802_Alon.lean`](./Bridge_Erdos802_Alon.lean)) | `fcAverageDegree_eq_oai`, `sparse_indepNum_ge`, `cliqueFree_of_neighborSet_colorable`, `erdos_802`, `erdos_802_r_eq_three`, `erdos_802_aeks`, `erdos_802_shearer`, `erdos_802_alon` | Connects the two incompatible interfaces and proves all missing regimes (`r < 4`, `d < 2`, `r < 2` truncated subtraction) and all 4 classical variants |
 
 ---
 
@@ -63,6 +64,7 @@ Target definition reproduced verbatim:
   'LeanHarvest.Erdos802Bridge.erdos_802_r_eq_three' depends on axioms: [propext, Classical.choice, Quot.sound]
   'LeanHarvest.Erdos802Bridge.erdos_802_aeks' depends on axioms: [propext, Classical.choice, Quot.sound]
   'LeanHarvest.Erdos802Bridge.erdos_802_shearer' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'LeanHarvest.Erdos802AlonBridge.erdos_802_alon' depends on axioms: [propext, Classical.choice, Quot.sound]
   ```
 
 ## 5. How to Reproduce
