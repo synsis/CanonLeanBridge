@@ -64,8 +64,8 @@ Formally verified end-to-end against the verbatim `Constant1a.C1a` definition fr
 | `c1a_n2097152.i64le.gz` (4.9 MB) | `e48427f4deb5215ac04728214a0656dfd7b879c18942e096dd6ef760e24c8ec9` |
 | `c1a_n2097152.i64le` (uncompressed, 16 MB) | `1c5163bb89776c5beeb9b1da259451a8c5fb826509865d353c128817ee535c97` |
 | `verify_c1a.cpp` | `86ad80ee4e924c74c9eb4733f916032afecfb3bffb5d7a1cb3ed382c2e6a5b89` |
-| `verify_c1a_gmp.py` | `22b681c3afef49fcc93b6c8359e19c3adaa84bc207e068319f9e1f5a8257cc6f` |
-| `verify_controls.py` | `401dbf51ff5039a30c5e19b7ade7c0970afd6870e4194e13a537717c55545084` |
+| `verify_c1a_gmp.py` | `11736b4c0cc3ccea18882b64dc39bfa67a0db722193323d8a4df0ba6edab1133` |
+| `verify_controls.py` | `e7eaa03590eb15c8bae8537a0775b595e8ad010db67f15801159494b97a2ece9` |
 | `lean-toolchain` | `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` |
 | `lakefile.toml` | `a1ff76b4abed1eee3149a9e154e4cd33463ee34182b94ec891676b7b2267f237` |
 | `WorldRecord_C1a_Bridge.lean` | `3d4ec62a0bdf7a51c7aa23fa11ca13d3bcd0eef192cd2a9fea4152226af6a367` |
@@ -94,8 +94,9 @@ g++ -O3 -std=c++20 -fopenmp verify_c1a.cpp -o verify_c1a
 # 3. Verifier 2 (Python + libgmp.so.10, 128-bit Kronecker squaring)
 python3 verify_c1a_gmp.py c1a_n2097152.i64le
 
-# 4. Positive & negative controls (reproduces [Kir2026] & [VH2026c], rejects 3/3 adversarial inputs)
+# 4. Positive & negative controls (self-contained offline mode; pass --fetch-external to also fetch & verify pinned [Kir2026] and [VH2026c] by SHA-256)
 python3 verify_controls.py
+python3 verify_controls.py --fetch-external
 
 # 5. Full end-to-end Lean 4 (v4.36.0) kernel verification (zero sorry, zero native_decide)
 lake build WorldRecord_C1a_Cert

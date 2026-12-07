@@ -1,4 +1,4 @@
-import ctypes, sys, time
+import ctypes, os, sys, time
 import numpy as np
 from fractions import Fraction
 
@@ -17,10 +17,16 @@ gmp.__gmpz_mul.argtypes = [ctypes.POINTER(mpz_t), ctypes.POINTER(mpz_t), ctypes.
 
 def verify_gmp(path):
     t0 = time.time()
-    arr = np.fromfile(path, dtype=np.int64)
+    sz = os.path.getsize(path)
+    if sz == 0 or sz % 8 != 0:
+        raise ValueError(f"Malformed byte length {sz} in {path}: must be a positive multiple of 8")
+    arr = np.fromfile(path, dtype="<i8")
     N = len(arr)
-    assert np.all(arr >= 0)
+    if not np.all(arr >= 0):
+        raise ValueError(f"Negative height detected in {path}")
     S = int(sum(int(x) for x in arr))
+    if S <= 0:
+        raise ValueError(f"Non-positive height sum {S} in {path}")
     Amax = int(arr.max())
     # Use 128-bit (16-byte) slots per entry (128 > log2(N * Amax^2) for Amax <= 2^52)
     assert N * Amax * Amax < (1 << 128)
