@@ -1,28 +1,12 @@
-name = "arxiv-2607-27197"
-defaultTargets = ["Papers_arxiv_2607_27197"]
+name = "MaxwellConjecture_2607_27197"
+defaultTargets = ["Bridge_MaxwellConjecture"]
 platformIndependent = true
 
-[leanOptions]
-pp.unicode.fun = true
-autoImplicit = false
-relaxedAutoImplicit = false
-maxSynthPendingDepth = 3
-warn.sorry = true
-warningAsError = true
-weak.linter.flexible = true
-weak.linter.mathlibStandardSet = true
-weak.linter.sorryStatement = true
-weak.linter.structurePropField = true
-weak.linter.style.header = false
-weak.linter.style.longFile = 1500
-weak.linter.style.longFileDefValue = 1500
-
 [[require]]
-name = "PaperLib"
-git = "https://github.com/google-deepmind/formal-papers.git"
-rev = "v4.36.0"
+name = "arxiv-2607-27197"
+git = "https://github.com/google-deepmind/formal-papers-2026.git"
+subDir = "arxiv/2607.27197"
+rev = "8cd73ceae7ea5b64c09aafdc37ce69971b5175cc"
 
 [[lean_lib]]
-name = "Papers_arxiv_2607_27197"
-roots = []
-globs = ["Papers.arxiv_2607_27197.+"]
+name = "Bridge_MaxwellConjecture"

@@ -1,7 +1,11 @@
-name = "zariski-cancellation-dim-one"
+name = "Bugeaud61_KoksmaAlmostEvery"
+defaultTargets = ["Bridge_Bugeaud61_KoksmaAlmostEvery"]
 platformIndependent = true
 
 [[require]]
-name = "PaperLib"
-git = "https://github.com/google-deepmind/formal-papers.git"
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
 rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Bridge_Bugeaud61_KoksmaAlmostEvery"

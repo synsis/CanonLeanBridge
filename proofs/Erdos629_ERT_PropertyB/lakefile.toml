@@ -1,7 +1,11 @@
-name = "paperlib-bridges"
+name = "Erdos629_ERT_PropertyB"
+defaultTargets = ["Bridge_Erdos629_ERT_PropertyB"]
 platformIndependent = true
 
 [[require]]
-name = "PaperLib"
-git = "https://github.com/google-deepmind/formal-papers.git"
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
 rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Bridge_Erdos629_ERT_PropertyB"

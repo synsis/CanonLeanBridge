@@ -3,6 +3,18 @@
  "packagesDir": ".lake/packages",
  "packages": [
   {
+   "url": "https://github.com/google-deepmind/formal-papers-2016.git",
+   "type": "git",
+   "subDir": "arxiv/1602.06208",
+   "scope": "",
+   "rev": "3d3df5b702825f17f4224e2964643138b20abd8e",
+   "name": "«arxiv-1602-06208»",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "3d3df5b702825f17f4224e2964643138b20abd8e",
+   "inherited": false,
+   "configFile": "lakefile.toml"
+  },
+  {
    "url": "https://github.com/google-deepmind/formal-papers.git",
    "type": "git",
    "subDir": null,
@@ -11,7 +23,7 @@
    "name": "PaperLib",
    "manifestFile": "lake-manifest.json",
    "inputRev": "v4.36.0",
-   "inherited": false,
+   "inherited": true,
    "configFile": "lakefile.toml"
   },
   {
@@ -32,7 +44,7 @@
    "subDir": null,
    "scope": "",
    "rev": "3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c",
-   "name": "\u00abcslib-frontier\u00bb",
+   "name": "«cslib-frontier»",
    "manifestFile": "lake-manifest.json",
    "inputRev": "release-v4.36.0",
    "inherited": true,
@@ -159,7 +171,7 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "\u00abarxiv-1602-06208\u00bb",
+ "name": "Green95_Palindromes",
  "lakeDir": ".lake",
  "fixedToolchain": false
 }

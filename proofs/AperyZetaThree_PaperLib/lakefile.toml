@@ -1,7 +1,11 @@
-name = "paperlib-bridges"
+name = "AperyZetaThree_PaperLib"
+defaultTargets = ["Bridge_AperyZetaThree"]
 platformIndependent = true
 
 [[require]]
 name = "PaperLib"
 git = "https://github.com/google-deepmind/formal-papers.git"
 rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Bridge_AperyZetaThree"

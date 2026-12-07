@@ -1,10 +1,11 @@
-name = "BridgeVoronovskaja"
-version = "0.1.0"
+name = "Voronovskaja_Bernstein"
 defaultTargets = ["Bridge_Voronovskaja_Bernstein"]
+platformIndependent = true
 
 [[require]]
 name = "mathlib"
-path = ".lake/packages/mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
 
 [[lean_lib]]
 name = "Bridge_Voronovskaja_Bernstein"

@@ -7,7 +7,7 @@ autoImplicit = false
 
 [[require]]
 name = "mathlib"
-path = ".lake/packages/mathlib"
+scope = "leanprover-community"
 
 [[lean_lib]]
 name = "AbsorptionCutoff"

@@ -1,0 +1,12 @@
+name = "ISP_Refutation"
+defaultTargets = ["Bridge_ISP_Refutation"]
+platformIndependent = true
+
+[[require]]
+name = "isp-hilbert-spaces"
+git = "https://github.com/anthropics/formal-math.git"
+subDir = "isp-hilbert-spaces"
+rev = "6bb031d7ecd6f25331359cd20e5d4333f389da9b"
+
+[[lean_lib]]
+name = "Bridge_ISP_Refutation"

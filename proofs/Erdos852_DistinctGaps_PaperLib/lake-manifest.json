@@ -32,7 +32,7 @@
    "subDir": null,
    "scope": "",
    "rev": "3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c",
-   "name": "\u00abcslib-frontier\u00bb",
+   "name": "«cslib-frontier»",
    "manifestFile": "lake-manifest.json",
    "inputRev": "release-v4.36.0",
    "inherited": true,
@@ -159,7 +159,7 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "\u00abarxiv-2607-27197\u00bb",
+ "name": "Erdos852_DistinctGaps_PaperLib",
  "lakeDir": ".lake",
  "fixedToolchain": false
 }

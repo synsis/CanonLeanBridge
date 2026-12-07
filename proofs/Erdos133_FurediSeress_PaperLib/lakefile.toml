@@ -1,4 +1,5 @@
 name = "Erdos133_FurediSeress_PaperLib"
+defaultTargets = ["Bridge_Erdos133"]
 platformIndependent = true
 
 [[require]]

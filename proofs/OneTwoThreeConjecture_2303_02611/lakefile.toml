@@ -1,30 +1,12 @@
-name = "arxiv-2303-02611"
-defaultTargets = ["Papers_arxiv_2303_02611"]
+name = "OneTwoThreeConjecture_2303_02611"
+defaultTargets = ["Bridge_OneTwoThreeConjecture"]
 platformIndependent = true
-enableArtifactCache = true
-restoreAllArtifacts = true
-
-[leanOptions]
-pp.unicode.fun = true
-autoImplicit = false
-relaxedAutoImplicit = false
-maxSynthPendingDepth = 3
-warn.sorry = true
-warningAsError = true
-weak.linter.flexible = true
-weak.linter.mathlibStandardSet = true
-weak.linter.sorryStatement = true
-weak.linter.structurePropField = true
-weak.linter.style.header = false
-weak.linter.style.longFile = 1500
-weak.linter.style.longFileDefValue = 1500
 
 [[require]]
-name = "PaperLib"
-git = "https://github.com/google-deepmind/formal-papers.git"
-rev = "v4.36.0"
+name = "arxiv-2303-02611"
+git = "https://github.com/google-deepmind/formal-papers-2023.git"
+subDir = "arxiv/2303.02611"
+rev = "1e4c7d23e361139bdff36f2cbcafacf8fba34ad2"
 
 [[lean_lib]]
-name = "Papers_arxiv_2303_02611"
-roots = []
-globs = ["Papers.arxiv_2303_02611.+"]
+name = "Bridge_OneTwoThreeConjecture"

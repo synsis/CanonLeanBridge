@@ -1,7 +1,11 @@
-name = "erdos1141-mertens-third"
+name = "Erdos1141_MertensThird"
+defaultTargets = ["Bridge_Erdos1141_MertensThird"]
 platformIndependent = true
 
 [[require]]
 name = "PaperLib"
 git = "https://github.com/google-deepmind/formal-papers.git"
 rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Bridge_Erdos1141_MertensThird"

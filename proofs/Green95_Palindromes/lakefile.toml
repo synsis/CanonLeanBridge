@@ -1,28 +1,12 @@
-name = "arxiv-1602-06208"
-defaultTargets = ["Papers_arxiv_1602_06208"]
+name = "Green95_Palindromes"
+defaultTargets = ["Bridge_Green95"]
 platformIndependent = true
 
-[leanOptions]
-pp.unicode.fun = true
-autoImplicit = false
-relaxedAutoImplicit = false
-maxSynthPendingDepth = 3
-warn.sorry = true
-warningAsError = true
-weak.linter.flexible = true
-weak.linter.mathlibStandardSet = true
-weak.linter.sorryStatement = true
-weak.linter.structurePropField = true
-weak.linter.style.header = false
-weak.linter.style.longFile = 1500
-weak.linter.style.longFileDefValue = 1500
-
 [[require]]
-name = "PaperLib"
-git = "https://github.com/google-deepmind/formal-papers.git"
-rev = "v4.36.0"
+name = "arxiv-1602-06208"
+git = "https://github.com/google-deepmind/formal-papers-2016.git"
+subDir = "arxiv/1602.06208"
+rev = "3d3df5b702825f17f4224e2964643138b20abd8e"
 
 [[lean_lib]]
-name = "Papers_arxiv_1602_06208"
-roots = []
-globs = ["Papers.arxiv_1602_06208.+"]
+name = "Bridge_Green95"

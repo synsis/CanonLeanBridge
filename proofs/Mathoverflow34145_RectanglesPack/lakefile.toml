@@ -1,28 +1,12 @@
-name = "arxiv-2211-10356"
-defaultTargets = ["Papers_arxiv_2211_10356"]
+name = "Mathoverflow34145_RectanglesPack"
+defaultTargets = ["Bridge_Mathoverflow34145"]
 platformIndependent = true
 
-[leanOptions]
-pp.unicode.fun = true
-autoImplicit = false
-relaxedAutoImplicit = false
-maxSynthPendingDepth = 3
-warn.sorry = true
-warningAsError = true
-weak.linter.flexible = true
-weak.linter.mathlibStandardSet = true
-weak.linter.sorryStatement = true
-weak.linter.structurePropField = true
-weak.linter.style.header = false
-weak.linter.style.longFile = 1500
-weak.linter.style.longFileDefValue = 1500
-
 [[require]]
-name = "PaperLib"
-git = "https://github.com/google-deepmind/formal-papers.git"
-rev = "v4.36.0"
+name = "arxiv-2211-10356"
+git = "https://github.com/google-deepmind/formal-papers-2022.git"
+subDir = "arxiv/2211.10356"
+rev = "52d0e0da7256318b16298f175e93b54a529e2bbd"
 
 [[lean_lib]]
-name = "Papers_arxiv_2211_10356"
-roots = []
-globs = ["Papers.arxiv_2211_10356.+"]
+name = "Bridge_Mathoverflow34145"

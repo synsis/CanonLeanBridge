@@ -1,7 +1,11 @@
-name = "paperlib-bridges"
+name = "Erdos427_Shiu_PaperLib"
+defaultTargets = ["Bridge_Erdos427_Shiu"]
 platformIndependent = true
 
 [[require]]
 name = "PaperLib"
 git = "https://github.com/google-deepmind/formal-papers.git"
 rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Bridge_Erdos427_Shiu"
