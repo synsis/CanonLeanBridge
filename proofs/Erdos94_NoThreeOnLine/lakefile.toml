@@ -1,0 +1,11 @@
+name = "Erdos94_NoThreeOnLine"
+defaultTargets = ["Bridge_Erdos94_NoThreeOnLine"]
+platformIndependent = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Bridge_Erdos94_NoThreeOnLine"
