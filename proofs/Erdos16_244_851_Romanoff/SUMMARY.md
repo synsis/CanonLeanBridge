@@ -1,0 +1,9 @@
+# Erdos16_244_851_Romanoff (3 ZERO-PR Theorems!)
+
+- **Target files & theorems** (verbatim definitions & signatures; 0 open PRs confirmed via live `gh pr list --state open --search "romanoff"` → `[]` plus file-specific searches):
+  1. `FormalConjectures/ErdosProblems/244.lean` :: `Erdos244.erdos_244.variants.Romanoff` (`research solved`, Romanoff 1934: for every integer $C > 1$, $\{p + C^k \mid p \text{ prime}\}$ has positive lower density)
+  2. `FormalConjectures/ErdosProblems/851.lean` :: `Erdos851.erdos_851.variants.romanoff` (`research solved`, $\{2^k + p \mid p \text{ prime}\}$ has positive lower density)
+  3. `FormalConjectures/ErdosProblems/16.lean` :: `Erdos16.erdos_16.variant.romanoff` (`research solved`, $\{n \text{ odd} \mid \exists k, p \text{ prime}, n = 2^k + p\}$ has positive lower density)
+- **Upstream paper**: `google-deepmind/formal-papers-2022 :: arxiv/2201.12783` (Yuchen Ding, *On a problem of Romanoff type*, `arXiv:2201.12783v1`), building directly on `Papers.arxiv_2201_12783.shiftedPrimePairCount_le` (Selberg sieve bound for shifted prime pairs) and `Papers.arxiv_2201_12783.summable_inv_mul_mulOrderMod_rpow` (convergence of the Romanoff multiplicative-order series $\sum_{\gcd(m,g)=1} (m \operatorname{ord}_m(g))^{-1} < \infty$), combined with Mathlib's `Chebyshev.pi_ge_of_four_le` / `pi_le_log4_mul_div` and Cauchy–Schwarz on `oddPrimeAddPowSet g`.
+- **Bridge**: `Bridge_Romanoff.lean` proves `RomanoffBridge.exists_linear_lower_oddPrimeAddPowSet` for all integer bases $g \ge 2$ (using odd primes $p > 2$ and $k \ge 1$, so for $g = 2$ every $2^k + p$ is automatically odd) and deduces all three target theorems cleanly.
+- **Verification**: Lean `v4.36.0`, exit code `0`, 0 errors, 0 warnings, 0 `sorry`, `#print axioms` strictly `[propext, Classical.choice, Quot.sound]` for all three theorems.
