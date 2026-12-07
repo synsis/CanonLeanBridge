@@ -1,0 +1,10 @@
+name = "BridgeSumnerSharp"
+version = "0.1.0"
+defaultTargets = ["Bridge_Sumner_Sharp"]
+
+[[require]]
+name = "mathlib"
+path = ".lake/packages/mathlib"
+
+[[lean_lib]]
+name = "Bridge_Sumner_Sharp"
