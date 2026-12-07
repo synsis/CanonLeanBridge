@@ -1,0 +1,11 @@
+name = "DegreeSequencesTriangleFree_Theorem1_PaperLib"
+defaultTargets = ["Bridge_DegreeSequencesTriangleFree_Theorem1_PaperLib"]
+platformIndependent = true
+
+[[require]]
+name = "PaperLib"
+git = "https://github.com/google-deepmind/formal-papers.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Bridge_DegreeSequencesTriangleFree_Theorem1_PaperLib"
