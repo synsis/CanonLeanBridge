@@ -1,0 +1,10 @@
+name = "BridgeGyarfasPath"
+version = "0.1.0"
+defaultTargets = ["Bridge_GyarfasSumner_Path"]
+
+[[require]]
+name = "mathlib"
+path = ".lake/packages/mathlib"
+
+[[lean_lib]]
+name = "Bridge_GyarfasSumner_Path"
