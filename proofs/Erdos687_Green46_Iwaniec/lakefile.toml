@@ -1,0 +1,22 @@
+name = "OAIJacobsthal"
+version = "0.1.0"
+defaultTargets = ["OAI"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+path = ".lake/packages/mathlib"
+
+[[lean_lib]]
+name = "AbsorptionCutoff"
+
+[[lean_lib]]
+name = "PrimeNumberTheoremAnd"
+
+[[lean_lib]]
+name = "OAI"
+
+[[lean_lib]]
+name = "StrongPNT"
