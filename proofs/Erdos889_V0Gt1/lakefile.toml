@@ -1,0 +1,11 @@
+name = "Erdos889_V0Gt1"
+defaultTargets = ["Bridge_Erdos889_V0Gt1"]
+platformIndependent = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Bridge_Erdos889_V0Gt1"
