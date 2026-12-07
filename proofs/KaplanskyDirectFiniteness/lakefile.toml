@@ -1,0 +1,10 @@
+name = "oai_kaplansky_direct_finiteness"
+version = "0.1.0"
+packagesDir = ".lake/packages"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "OAI"
