@@ -1,0 +1,10 @@
+name = "BridgeErdos441"
+version = "0.1.0"
+defaultTargets = ["Bridge_Erdos441_Bounds"]
+
+[[require]]
+name = "mathlib"
+path = ".lake/packages/mathlib"
+
+[[lean_lib]]
+name = "Bridge_Erdos441_Bounds"
