@@ -1,0 +1,10 @@
+name = "BridgeGreen85Loose"
+version = "0.1.0"
+defaultTargets = ["Bridge_Green85_Loose"]
+
+[[require]]
+name = "mathlib"
+path = ".lake/packages/mathlib"
+
+[[lean_lib]]
+name = "Bridge_Green85_Loose"
