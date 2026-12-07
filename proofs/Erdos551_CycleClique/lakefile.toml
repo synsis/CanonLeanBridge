@@ -1,0 +1,10 @@
+name = "comb_erdos551"
+version = "0.1.0"
+packagesDir = ".lake/packages"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "OAI"
