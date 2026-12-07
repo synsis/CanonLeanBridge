@@ -1,0 +1,11 @@
+name = "Erdos975_N2Plus1"
+defaultTargets = ["Bridge_Erdos975_N2Plus1"]
+platformIndependent = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Bridge_Erdos975_N2Plus1"
