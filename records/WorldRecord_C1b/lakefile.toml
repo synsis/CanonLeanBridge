@@ -1,0 +1,33 @@
+name = "world-record-c1b"
+defaultTargets = ["WorldRecord_C1b_Cert"]
+platformIndependent = true
+
+[[require]]
+name = "PaperLib"
+git = "https://github.com/google-deepmind/formal-papers.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "WorldRecord_C1b_Bridge"
+[[lean_lib]]
+name = "WorldRecord_C1b_Data"
+[[lean_lib]]
+name = "WorldRecord_C1b_PCheck"
+[[lean_lib]]
+name = "WorldRecord_C1b_Chunk0"
+[[lean_lib]]
+name = "WorldRecord_C1b_Chunk1"
+[[lean_lib]]
+name = "WorldRecord_C1b_Chunk2"
+[[lean_lib]]
+name = "WorldRecord_C1b_Chunk3"
+[[lean_lib]]
+name = "WorldRecord_C1b_Chunk4"
+[[lean_lib]]
+name = "WorldRecord_C1b_Chunk5"
+[[lean_lib]]
+name = "WorldRecord_C1b_Chunk6"
+[[lean_lib]]
+name = "WorldRecord_C1b_Chunk7"
+[[lean_lib]]
+name = "WorldRecord_C1b_Cert"
