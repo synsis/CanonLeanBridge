@@ -1,0 +1,10 @@
+name = "BridgeVoronovskaja"
+version = "0.1.0"
+defaultTargets = ["Bridge_Voronovskaja_Bernstein"]
+
+[[require]]
+name = "mathlib"
+path = ".lake/packages/mathlib"
+
+[[lean_lib]]
+name = "Bridge_Voronovskaja_Bernstein"
