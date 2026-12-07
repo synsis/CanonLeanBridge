@@ -1,0 +1,11 @@
+name = "Erdos456_Linnik"
+defaultTargets = ["Bridge_Erdos456_Linnik"]
+platformIndependent = true
+
+[[require]]
+name = "PaperLib"
+git = "https://github.com/google-deepmind/formal-papers.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Bridge_Erdos456_Linnik"
