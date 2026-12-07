@@ -1,0 +1,11 @@
+name = "SmallCohenMacaulay_BigCM"
+defaultTargets = ["Bridge_SmallCohenMacaulay_BigCM"]
+platformIndependent = true
+
+[[require]]
+name = "PaperLib"
+git = "https://github.com/google-deepmind/formal-papers.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Bridge_SmallCohenMacaulay_BigCM"
