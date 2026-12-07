@@ -1,0 +1,10 @@
+name = "oai_chowla"
+version = "0.1.0"
+packagesDir = ".lake/packages"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "OAI"
