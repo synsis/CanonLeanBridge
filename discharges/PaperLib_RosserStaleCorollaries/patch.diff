@@ -1,0 +1,192 @@
+diff --git a/PaperLib/NumberTheory/ExplicitPrimeAbundancy/RosserRobinBounds.lean b/PaperLib/NumberTheory/ExplicitPrimeAbundancy/RosserRobinBounds.lean
+index 4d46f56cd..333bba56c 100644
+--- a/PaperLib/NumberTheory/ExplicitPrimeAbundancy/RosserRobinBounds.lean
++++ b/PaperLib/NumberTheory/ExplicitPrimeAbundancy/RosserRobinBounds.lean
+@@ -1,6 +1,5 @@
+ module
+ 
+-public import PaperLib.Meta.Megatheorem
+ public import PaperLib.NumberTheory.ExplicitPrimeAbundancy.RosserRobin
+ 
+ import PaperLib.NumberTheory.ExplicitPrimeAbundancy.FinitePrimeCert
+@@ -11,13 +10,12 @@ import Mathlib.Analysis.Complex.ExponentialBounds
+ /-!
+ # Rosser–Schoenfeld $n$-th Prime Upper Bound and Robin's Distinct Prime Factor Bound
+ 
+-This module registers the explicit $n$-th prime upper bound of Rosser–Schoenfeld (1962, 1975),
+-Robin (1983), and Dusart (1999) as a canonical `PaperLib` missing-pillar `megatheorem`, and
+-proves Robin's (1983) five-decimal upper bound on the distinct prime factor counting function
+-$\omega(n)$ unconditionally under standard Lean axioms on top of
++This module proves the explicit $n$-th prime upper bound of Rosser–Schoenfeld (1962, 1975),
++Robin (1983), and Dusart (1999) and Robin's (1983) five-decimal upper bound on the distinct prime
++factor counting function $\omega(n)$ unconditionally under standard Lean axioms on top of
+ `PaperLib.NumberTheory.ExplicitPrimeAbundancy.RosserRobin`:
+ 
+-1. **Base-case (under standard Lean axioms) witnesses and hypothesis-sharpness counterexamples**
++1. **Base-case witnesses and hypothesis-sharpness counterexamples** (under standard Lean axioms)
+    (`Nat.nth_prime_six_lt_seven_mul_log_add_log_log`,
+    `Nat.nth_prime_seven_lt_eight_mul_log_add_log_log`,
+    `Nat.exists_lt_six_not_nth_prime_upper_bound`, `Nat.cardDistinctFactors_le_robin_of_eq_one`,
+@@ -25,14 +23,12 @@ $\omega(n)$ unconditionally under standard Lean axioms on top of
+    `Nat.not_forall_two_le_robin_bound`): unconditional checks at $n = 7, 8$, prime powers $n \ge 3$
+    with $\omega(n) = 1$, and $n = 30$, together with threshold failures at $n = 5$ (below $n \ge 6$)
+    and $n = 2$ (below $n \ge 3$).
+-2. **Main bounds**: the canonical megatheorem pillar `Nat.rosserSchoenfeldNthPrimeUpperBound` and
+-   the elementary theorem under standard Lean axioms `Nat.robinPrimeFactorUpperBound`.
++2. **Main bounds** (under standard Lean axioms): `Nat.rosserSchoenfeldNthPrimeUpperBound` and
++   `Nat.robinPrimeFactorUpperBound`.
+ 3. **Unconditional standard corollaries**: direct one-indexed and zero-indexed prime and
+-   prime-logarithm upper bounds (tagged `@[megatheorem_corollary]`), (under standard Lean axioms)
+-   parameterized Robin
+-   monotonicity from $\frac{138402}{100000}$ and the logarithmic bound $\omega(b) < \log b$ for
+-   $6 \le \omega(b)$, and the combined $p_{\omega(b) - 1} \le \frac{157681}{100000} \log b$ bound
+-   (tagged `@[megatheorem_corollary]`).
++   prime-logarithm upper bounds, parameterized Robin monotonicity from $\frac{138402}{100000}$,
++   the logarithmic bound $\omega(b) < \log b$ for $6 \le \omega(b)$, and the combined
++   $p_{\omega(b) - 1} \le \frac{157681}{100000} \log b$ bound.
+ 
+ ## Main declarations
+ 
+@@ -196,7 +192,7 @@ theorem not_forall_two_le_robin_bound :
+ 
+ end BaseCasesAndSharpness
+ 
+-section Megatheorems
++section MainBounds
+ 
+ /-- **Rosser–Schoenfeld $n$-th prime upper bound** (Rosser–Schoenfeld 1962, 1975; Robin 1983;
+ Dusart 1999): for every natural number $n \ge 6$, the one-indexed $n$-th prime satisfies
+@@ -213,7 +209,7 @@ $\omega(n) \le \frac{138402}{100000}\frac{\log n}{\log \log n}$. -/
+ theorem robinPrimeFactorUpperBound : RobinPrimeFactorUpperBound :=
+   robinPrimeFactorUpperBound_elementary
+ 
+-end Megatheorems
++end MainBounds
+ 
+ section Corollaries
+ 
+@@ -274,7 +270,6 @@ theorem cardDistinctFactors_le_log_of_six_le {b : ℕ}
+ 
+ /-- Unconditional combined Rosser–Schoenfeld and Robin logarithmic upper bound on
+ $p_{\omega(b) - 1}$ for every $b \in \mathbb{N}$ with $6 \le \omega(b)$. -/
+-@[megatheorem_corollary]
+ theorem nth_prime_cardDistinctFactors_sub_one_le {b : ℕ}
+     (hb : 6 ≤ ArithmeticFunction.cardDistinctFactors b) :
+     (Nat.nth Nat.Prime (ArithmeticFunction.cardDistinctFactors b - 1) : ℝ) ≤
+@@ -286,7 +281,6 @@ theorem nth_prime_cardDistinctFactors_sub_one_le {b : ℕ}
+ 
+ /-- Unconditional explicit rational-constant bound on $p_{\omega(b) - 1}$: for every
+ $b \in \mathbb{N}$ with $6 \le \omega(b)$, $p_{\omega(b) - 1} \le \frac{157681}{100000}\log b$. -/
+-@[megatheorem_corollary]
+ theorem nth_prime_cardDistinctFactors_sub_one_le_mul_log {b : ℕ}
+     (hb : 6 ≤ ArithmeticFunction.cardDistinctFactors b) :
+     (Nat.nth Nat.Prime (ArithmeticFunction.cardDistinctFactors b - 1) : ℝ) ≤
+diff --git a/PaperLib/NumberTheory/ExplicitPrimeAbundancy/RosserSchoenfeldBounds.lean b/PaperLib/NumberTheory/ExplicitPrimeAbundancy/RosserSchoenfeldBounds.lean
+index be9a889ea..b69941794 100644
+--- a/PaperLib/NumberTheory/ExplicitPrimeAbundancy/RosserSchoenfeldBounds.lean
++++ b/PaperLib/NumberTheory/ExplicitPrimeAbundancy/RosserSchoenfeldBounds.lean
+@@ -1,6 +1,5 @@
+ module
+ 
+-public import PaperLib.Meta.Megatheorem
+ public import PaperLib.NumberTheory.ExplicitPrimeAbundancy.RosserSchoenfeld
+ 
+ import PaperLib.NumberTheory.ExplicitPrimeAbundancy.PrimeCountingProof
+@@ -9,42 +8,40 @@ import Mathlib.Analysis.Complex.ExponentialBounds
+ import Mathlib.Data.Nat.Prime.Nth
+ 
+ /-!
+-# Rosser–Schoenfeld Prime-Counting and $n$-th Prime Lower-Bound Megatheorems
++# Rosser–Schoenfeld Prime-Counting and $n$-th Prime Lower Bounds
+ 
+-This module registers the canonical explicit prime-counting lower bound of Rosser and Schoenfeld
+-(1962) and the explicit $n$-th prime lower bound of Rosser (1939) as `PaperLib` missing-pillar
+-`megatheorem`s built directly on the predicates `Nat.RosserSchoenfeldPrimeCountingBound` and
++This module proves the explicit prime-counting lower bound of Rosser and Schoenfeld (1962) and the
++explicit $n$-th prime lower bound of Rosser (1939) unconditionally under standard Lean axioms on
++top of the predicates `Nat.RosserSchoenfeldPrimeCountingBound` and
+ `Nat.RosserSchoenfeldNthPrimeBound` from
+ `PaperLib.NumberTheory.ExplicitPrimeAbundancy.RosserSchoenfeld`, together with:
+ 
+-1. **Base-case (under standard Lean axioms) witnesses and hypothesis-sharpness counterexamples**
+-   (unmarked, zero
+-   `.megatheoremAx` dependencies): verified prime-counting lower bounds at $x = 59$ and $x = 100$,
+-   failure of the threshold $x = 59$ at $x = 58$, failure of the secondary constant $c = 2$ for
++1. **Base-case witnesses and hypothesis-sharpness counterexamples** (under standard Lean axioms):
++   verified prime-counting lower bounds at $x = 59$ and $x = 100$, failure of the threshold
++   $x = 59$ at $x = 58$, failure of the secondary constant $c = 2$ for
+    `Nat.HasRosserSchoenfeldPrimeLowerBound`, verified $n$-th prime lower bounds at $n = 0, 1, 2$,
+    and failure of the leading constant $c = 3 / 2$ for `Nat.HasRosserSchoenfeldNthPrimeLowerBound`
+    at $n = 3$.
+-2. **Canonical megatheorem pillars**: `Nat.rosserSchoenfeldPrimeCountingBound`
++2. **Main bounds** (under standard Lean axioms): `Nat.rosserSchoenfeldPrimeCountingBound`
+    ($\frac{x}{\log x}(1 + \frac{1}{2 \log x}) \le \pi(\lfloor x \rfloor_+)$ for all $x \ge 59$)
+    and `Nat.rosserSchoenfeldNthPrimeBound` ($(n + 1)\log(n + 1) \le p_n$ for all
+    $n \in \mathbb{N}$).
+-3. **Unconditional standard corollaries** (tagged `@[megatheorem_corollary]`): pointwise,
+-   parameterized, integer, prime-indexed, strict-counting, one-indexed, reciprocal, prime-square
+-   reciprocal tail, and Euler-product tail consequences discharging the conditional theorems of
+-   `RosserSchoenfeld.lean`.
++3. **Unconditional standard corollaries**: pointwise, parameterized, integer, prime-indexed,
++   strict-counting, one-indexed, reciprocal, prime-square reciprocal tail, and Euler-product tail
++   consequences discharging the conditional theorems of `RosserSchoenfeld.lean`.
+ 
+ ## Main declarations
+ 
+-- Witnesses and sharpness (under standard Lean axioms) counterexamples:
++- Witnesses and sharpness counterexamples (under standard Lean axioms):
+   `Nat.div_log_mul_le_primeCounting_fifty_nine`, `Nat.div_log_mul_le_primeCounting_hundred`,
+   `Nat.primeCounting_fifty_eight_lt_div_log_mul`,
+   `Nat.not_forall_fifty_eight_le_div_log_mul_le_primeCounting`,
+   `Nat.not_hasRosserSchoenfeldPrimeLowerBound_two`, `Nat.mul_log_le_nth_prime_zero`,
+   `Nat.mul_log_le_nth_prime_one`, `Nat.mul_log_le_nth_prime_two`,
+   `Nat.not_hasRosserSchoenfeldNthPrimeLowerBound_three_halves`
+-- Canonical megatheorem pillars:
++- Main bounds:
+   `Nat.rosserSchoenfeldPrimeCountingBound`, `Nat.rosserSchoenfeldNthPrimeBound`
+-- Unconditional corollaries (`@[megatheorem_corollary]`):
++- Unconditional corollaries:
+   `Nat.div_log_mul_le_primeCounting_floor`, `Nat.hasRosserSchoenfeldPrimeLowerBound_of_le_one`,
+   `Nat.div_log_mul_le_primeCounting`, `Nat.div_log_add_one_le_primeCounting`,
+   `Nat.div_log_le_primeCounting'`, `Nat.mul_log_le_nth_prime`,
+@@ -187,7 +184,7 @@ theorem not_hasRosserSchoenfeldNthPrimeLowerBound_three_halves :
+ 
+ end StandardAxiomsWitnesses
+ 
+-/-! ### 2. Canonical megatheorem pillars (Rosser 1939; Rosser–Schoenfeld 1962) -/
++/-! ### 2. Main bounds (Rosser 1939; Rosser–Schoenfeld 1962) -/
+ 
+ section Pillars
+ 
+@@ -270,7 +267,6 @@ theorem primeSqTailSum_lt_primeSqLogAux {q : ℕ} (hq : 7 ≤ q) :
+ 
+ /-- Unconditional explicit prime-square reciprocal tail upper bound for every prime $q \ge 3$:
+ $M(q) < \frac{1}{q \log q}\bigl(1 + \frac{2 \log\log q}{\log q}\bigr)$. -/
+-@[megatheorem_corollary]
+ theorem primeSqTailSum_lt {q : ℕ} (hq : q.Prime) (hq3 : 3 ≤ q) :
+     primeSqTailSum q < 1 / ((q : ℝ) * Real.log (q : ℝ)) *
+       (1 + 2 * Real.log (Real.log (q : ℝ)) / Real.log (q : ℝ)) :=
+@@ -278,7 +274,6 @@ theorem primeSqTailSum_lt {q : ℕ} (hq : q.Prime) (hq3 : 3 ≤ q) :
+     rosserSchoenfeldPrimeCountingBound rosserSchoenfeldNthPrimeBound hq hq3
+ 
+ /-- Unconditional strict upper bound on $\log E(q)$ for every prime $q \ge 3$. -/
+-@[megatheorem_corollary]
+ theorem log_primeEulerSqTailProd_lt {q : ℕ} (hq : q.Prime) (hq3 : 3 ≤ q) :
+     Real.log (primeEulerSqTailProd q) < 1 / ((q : ℝ) * Real.log (q : ℝ)) *
+       (1 + 2 * Real.log (Real.log (q : ℝ)) / Real.log (q : ℝ)) + 4 / (q : ℝ) ^ 3 :=
+@@ -286,7 +281,6 @@ theorem log_primeEulerSqTailProd_lt {q : ℕ} (hq : q.Prime) (hq3 : 3 ≤ q) :
+     rosserSchoenfeldPrimeCountingBound rosserSchoenfeldNthPrimeBound hq hq3
+ 
+ /-- Unconditional non-strict upper bound on $\log E(q)$ for every prime $q \ge 3$. -/
+-@[megatheorem_corollary]
+ theorem log_primeEulerSqTailProd_le {q : ℕ} (hq : q.Prime) (hq3 : 3 ≤ q) :
+     Real.log (primeEulerSqTailProd q) ≤ 1 / ((q : ℝ) * Real.log (q : ℝ)) *
+       (1 + 2 * Real.log (Real.log (q : ℝ)) / Real.log (q : ℝ)) + 4 / (q : ℝ) ^ 3 :=
+@@ -295,7 +289,6 @@ theorem log_primeEulerSqTailProd_le {q : ℕ} (hq : q.Prime) (hq3 : 3 ≤ q) :
+ 
+ /-- Unconditional exponential upper bound on the prime-square Euler product tail $E(q)$ for every
+ prime $q \ge 3$. -/
+-@[megatheorem_corollary]
+ theorem primeEulerSqTailProd_lt_exp {q : ℕ} (hq : q.Prime) (hq3 : 3 ≤ q) :
+     primeEulerSqTailProd q < Real.exp (1 / ((q : ℝ) * Real.log (q : ℝ)) *
+       (1 + 2 * Real.log (Real.log (q : ℝ)) / Real.log (q : ℝ)) + 4 / (q : ℝ) ^ 3) :=
