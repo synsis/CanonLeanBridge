@@ -8,3 +8,8 @@ _upstream/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Large >100MB compressed archives (hosted via HuggingFace / Git LFS; exceed GitHub 100MB limit)
+hyperlean_dataset_v1/train.jsonl.gz
+hyperlean_dataset_v1/hypergraph_release/hypergraph_train_only/edges_train_only.tsv.gz
+hyperlean_dataset_v1/hypergraph_release/hypergraph_full/edges_full.tsv.gz

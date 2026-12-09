@@ -1,0 +1,3050 @@
+{
+  "schema_version": "hyperlean_manifest_v1",
+  "total_builds": 72,
+  "summary_by_corpus_group": {
+    "anthropic": {
+      "builds": 1,
+      "files": 6480,
+      "total_decls": 103462,
+      "clean_theorems": 80996,
+      "multihop_nontrivial": 15172,
+      "train_clean": 77877,
+      "val_clean": 2625,
+      "test_clean": 494
+    },
+    "community": {
+      "builds": 7,
+      "files": 1936,
+      "total_decls": 32745,
+      "clean_theorems": 24527,
+      "multihop_nontrivial": 8506,
+      "train_clean": 22554,
+      "val_clean": 615,
+      "test_clean": 1358
+    },
+    "google": {
+      "builds": 2,
+      "files": 86254,
+      "total_decls": 4218966,
+      "clean_theorems": 3521753,
+      "multihop_nontrivial": 1726304,
+      "train_clean": 3040089,
+      "val_clean": 145631,
+      "test_clean": 336033
+    },
+    "google_formal_papers_shards": {
+      "builds": 42,
+      "files": 192203,
+      "total_decls": 8797654,
+      "clean_theorems": 7167271,
+      "multihop_nontrivial": 2873355,
+      "train_clean": 6724936,
+      "val_clean": 229701,
+      "test_clean": 212634
+    },
+    "hunyuan": {
+      "builds": 2,
+      "files": 1727,
+      "total_decls": 9146,
+      "clean_theorems": 4985,
+      "multihop_nontrivial": 973,
+      "train_clean": 4985,
+      "val_clean": 0,
+      "test_clean": 0
+    },
+    "moonshot_numina": {
+      "builds": 6,
+      "files": 558,
+      "total_decls": 1528,
+      "clean_theorems": 122,
+      "multihop_nontrivial": 2,
+      "train_clean": 122,
+      "val_clean": 0,
+      "test_clean": 0
+    },
+    "openai": {
+      "builds": 1,
+      "files": 191856,
+      "total_decls": 3998721,
+      "clean_theorems": 2486977,
+      "multihop_nontrivial": 504117,
+      "train_clean": 2342478,
+      "val_clean": 136350,
+      "test_clean": 8149
+    },
+    "self_canonleanbridge": {
+      "builds": 1,
+      "files": 245,
+      "total_decls": 3837,
+      "clean_theorems": 2722,
+      "multihop_nontrivial": 704,
+      "train_clean": 2491,
+      "val_clean": 130,
+      "test_clean": 101
+    },
+    "teorth": {
+      "builds": 10,
+      "files": 2897,
+      "total_decls": 77447,
+      "clean_theorems": 64050,
+      "multihop_nontrivial": 18188,
+      "train_clean": 63602,
+      "val_clean": 149,
+      "test_clean": 299
+    }
+  },
+  "tiers": {
+    "HyperLean-Full": {
+      "purpose": "Full-corpus CPT (packed topological sequences) & open-source annotated corpus",
+      "split": "train only (12,279,134 clean theorems; zero val/test paper overlap)"
+    },
+    "HyperLean-10%": {
+      "purpose": "Cross-corpus balanced multi-hop SFT (~500K non-trivial multi-hop theorems, 0 rfl)",
+      "quota_plan": {
+        "teorth + anthropic + community + hunyuan": "100% of train multi-hop (~39K)",
+        "openai/math": "~100K stratified by domain x hop x difficulty (~20%)",
+        "google (formal-papers + 42 shards)": "~360K stratified by domain x hop x difficulty (~72%)"
+      }
+    },
+    "HyperLean-RL-Pool": {
+      "purpose": "100% Lean 4 kernel pre-verified train-only multi-hop pool for 50/50 Hypergraph-GRPO (416 -> 2K-4K)"
+    },
+    "HyperLean-Bench": {
+      "purpose": "100% Lean 4 kernel pre-verified held-out non-rfl multi-hop benchmark (val_64 + test_74 = 138)"
+    }
+  },
+  "builds": [
+    {
+      "build_id": 0,
+      "corpus_group": "anthropic",
+      "repo_name": "anthropic/formal-math",
+      "remote_url": "https://github.com/anthropics/formal-math.git",
+      "indexed_commit_sha": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "disk_head_sha": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+      "disk_commit_date": "2026-12-02",
+      "lean_toolchain": "unknown",
+      "file_count": 6480,
+      "total_declarations": 103462,
+      "clean_theorems": 80996,
+      "multihop_nontrivial": 15172,
+      "top_domains": [
+        {
+          "domain": "Algebra",
+          "count": 52390
+        },
+        {
+          "domain": "Other",
+          "count": 6942
+        },
+        {
+          "domain": "Logic",
+          "count": 5551
+        }
+      ],
+      "by_split": {
+        "test": 494,
+        "train": 77877,
+        "val": 2625
+      },
+      "by_hop": {
+        "0_hop": 36404,
+        "1_hop": 20531,
+        "2_3_hop": 16998,
+        "4_8_hop": 6705,
+        "9p_hop": 358
+      },
+      "by_difficulty": {
+        "easy": 21819,
+        "hard": 12613,
+        "medium": 29520,
+        "trivial": 15027,
+        "very_hard": 2017
+      }
+    },
+    {
+      "build_id": 5,
+      "corpus_group": "community",
+      "repo_name": "community/Seed-Prover",
+      "remote_url": "https://github.com/ByteDance-Seed/Seed-Prover.git",
+      "indexed_commit_sha": "38c59cebaf969ac259196eb091757518d5b54c67",
+      "disk_head_sha": "38c59cebaf969ac259196eb091757518d5b54c67",
+      "disk_commit_date": "2026-02-13",
+      "lean_toolchain": "unknown",
+      "file_count": 553,
+      "total_declarations": 14779,
+      "clean_theorems": 11195,
+      "multihop_nontrivial": 2343,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 6629
+        },
+        {
+          "domain": "Algebra",
+          "count": 1765
+        },
+        {
+          "domain": "Analysis",
+          "count": 993
+        }
+      ],
+      "by_split": {
+        "test": 347,
+        "train": 10848
+      },
+      "by_hop": {
+        "0_hop": 2483,
+        "1_hop": 4891,
+        "2_3_hop": 2801,
+        "4_8_hop": 846,
+        "9p_hop": 174
+      },
+      "by_difficulty": {
+        "easy": 5207,
+        "hard": 781,
+        "medium": 2934,
+        "very_hard": 230,
+        "trivial": 2043
+      }
+    },
+    {
+      "build_id": 3,
+      "corpus_group": "community",
+      "repo_name": "community/PrimeNumberTheoremAnd",
+      "remote_url": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd.git",
+      "indexed_commit_sha": "471f10c8164d59ed782680c5cd5d884e632e43c9",
+      "disk_head_sha": "471f10c8164d59ed782680c5cd5d884e632e43c9",
+      "disk_commit_date": "2026-11-26",
+      "lean_toolchain": "leanprover/lean4:v4.36.0",
+      "file_count": 235,
+      "total_declarations": 9024,
+      "clean_theorems": 7831,
+      "multihop_nontrivial": 4198,
+      "top_domains": [
+        {
+          "domain": "NumberTheory",
+          "count": 7827
+        },
+        {
+          "domain": "Combinatorics",
+          "count": 4
+        }
+      ],
+      "by_split": {
+        "test": 745,
+        "train": 7045,
+        "val": 41
+      },
+      "by_hop": {
+        "0_hop": 1081,
+        "1_hop": 1704,
+        "2_3_hop": 1427,
+        "4_8_hop": 3067,
+        "9p_hop": 552
+      },
+      "by_difficulty": {
+        "easy": 1214,
+        "hard": 1142,
+        "medium": 3818,
+        "trivial": 1105,
+        "very_hard": 552
+      }
+    },
+    {
+      "build_id": 1,
+      "corpus_group": "community",
+      "repo_name": "community/FLT",
+      "remote_url": "https://github.com/ImperialCollegeLondon/FLT.git",
+      "indexed_commit_sha": "9b206551518fab091d7c5170fece4e0f414646cc",
+      "disk_head_sha": "9b206551518fab091d7c5170fece4e0f414646cc",
+      "disk_commit_date": "2026-11-29",
+      "lean_toolchain": "leanprover/lean4:v4.36.0-rc1",
+      "file_count": 271,
+      "total_declarations": 3617,
+      "clean_theorems": 2094,
+      "multihop_nontrivial": 733,
+      "top_domains": [
+        {
+          "domain": "Algebra",
+          "count": 742
+        },
+        {
+          "domain": "NumberTheory",
+          "count": 589
+        },
+        {
+          "domain": "Other",
+          "count": 302
+        }
+      ],
+      "by_split": {
+        "test": 191,
+        "train": 1761,
+        "val": 142
+      },
+      "by_hop": {
+        "0_hop": 627,
+        "1_hop": 440,
+        "2_3_hop": 495,
+        "4_8_hop": 347,
+        "9p_hop": 185
+      },
+      "by_difficulty": {
+        "easy": 513,
+        "hard": 462,
+        "medium": 846,
+        "trivial": 129,
+        "very_hard": 144
+      }
+    },
+    {
+      "build_id": 7,
+      "corpus_group": "community",
+      "repo_name": "community/carleson",
+      "remote_url": "https://github.com/fpvandoorn/carleson.git",
+      "indexed_commit_sha": "cda88b755539ed32a86b5af7de69cd04f80750e0",
+      "disk_head_sha": "cda88b755539ed32a86b5af7de69cd04f80750e0",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "leanprover/lean4:v4.36.0-rc1",
+      "file_count": 128,
+      "total_declarations": 3071,
+      "clean_theorems": 2557,
+      "multihop_nontrivial": 1057,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 1239
+        },
+        {
+          "domain": "Probability",
+          "count": 723
+        },
+        {
+          "domain": "Analysis",
+          "count": 407
+        }
+      ],
+      "by_split": {
+        "test": 20,
+        "train": 2158,
+        "val": 379
+      },
+      "by_hop": {
+        "0_hop": 493,
+        "1_hop": 518,
+        "2_3_hop": 569,
+        "4_8_hop": 588,
+        "9p_hop": 389
+      },
+      "by_difficulty": {
+        "easy": 652,
+        "medium": 949,
+        "hard": 434,
+        "very_hard": 233,
+        "trivial": 289
+      }
+    },
+    {
+      "build_id": 6,
+      "corpus_group": "community",
+      "repo_name": "community/Sphere-Packing-Lean",
+      "remote_url": "https://github.com/thefundamentaltheor3m/Sphere-Packing-Lean.git",
+      "indexed_commit_sha": "7a41cfe89a71b30479e21c1a75d67027e82f18a4",
+      "disk_head_sha": "7a41cfe89a71b30479e21c1a75d67027e82f18a4",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "leanprover/lean4:v4.37.0-rc1",
+      "file_count": 75,
+      "total_declarations": 1211,
+      "clean_theorems": 850,
+      "multihop_nontrivial": 175,
+      "top_domains": [
+        {
+          "domain": "Geometry",
+          "count": 497
+        },
+        {
+          "domain": "NumberTheory",
+          "count": 352
+        },
+        {
+          "domain": "GraphTheory",
+          "count": 1
+        }
+      ],
+      "by_split": {
+        "test": 55,
+        "train": 742,
+        "val": 53
+      },
+      "by_hop": {
+        "0_hop": 404,
+        "1_hop": 189,
+        "2_3_hop": 167,
+        "4_8_hop": 72,
+        "9p_hop": 18
+      },
+      "by_difficulty": {
+        "easy": 232,
+        "hard": 125,
+        "medium": 282,
+        "very_hard": 25,
+        "trivial": 186
+      }
+    },
+    {
+      "build_id": 4,
+      "corpus_group": "community",
+      "repo_name": "community/PutnamBench",
+      "remote_url": "https://github.com/trishullab/PutnamBench.git",
+      "indexed_commit_sha": "a635813f5edf297d928f9bd5ef8324a26bdde09c",
+      "disk_head_sha": "5fb50bbcdc24954889e571005dee91c199384360",
+      "disk_commit_date": "2026-12-08",
+      "lean_toolchain": "unknown",
+      "file_count": 674,
+      "total_declarations": 1043,
+      "clean_theorems": 0,
+      "multihop_nontrivial": 0,
+      "top_domains": [],
+      "by_split": {},
+      "by_hop": {},
+      "by_difficulty": {}
+    },
+    {
+      "build_id": 2,
+      "corpus_group": "community",
+      "repo_name": "community/Goedel-Prover-V2",
+      "remote_url": "https://github.com/Goedel-LM/Goedel-Prover-V2.git",
+      "indexed_commit_sha": "2e9036e118464aa96a8bebaf9f5b9d091aa3585c",
+      "disk_head_sha": "2e9036e118464aa96a8bebaf9f5b9d091aa3585c",
+      "disk_commit_date": "2025-08-27",
+      "lean_toolchain": "unknown",
+      "file_count": 0,
+      "total_declarations": 0,
+      "clean_theorems": 0,
+      "multihop_nontrivial": 0,
+      "top_domains": [],
+      "by_split": {},
+      "by_hop": {},
+      "by_difficulty": {}
+    },
+    {
+      "build_id": 9,
+      "corpus_group": "google",
+      "repo_name": "google/formal-papers",
+      "remote_url": "https://github.com/google-deepmind/formal-papers.git",
+      "indexed_commit_sha": "91adefe6461210c45db016e24d90cbff62062886",
+      "disk_head_sha": "91adefe6461210c45db016e24d90cbff62062886",
+      "disk_commit_date": "2026-12-05",
+      "lean_toolchain": "leanprover/lean4:v4.36.0",
+      "file_count": 84024,
+      "total_declarations": 4204333,
+      "clean_theorems": 3516813,
+      "multihop_nontrivial": 1725205,
+      "top_domains": [
+        {
+          "domain": "Analysis",
+          "count": 752731
+        },
+        {
+          "domain": "Algebra",
+          "count": 458279
+        },
+        {
+          "domain": "Geometry",
+          "count": 391387
+        }
+      ],
+      "by_split": {
+        "test": 335937,
+        "train": 3035402,
+        "val": 145474
+      },
+      "by_hop": {
+        "0_hop": 517156,
+        "1_hop": 680092,
+        "2_3_hop": 1004710,
+        "4_8_hop": 925964,
+        "9p_hop": 388891
+      },
+      "by_difficulty": {
+        "easy": 966185,
+        "hard": 624390,
+        "medium": 1349883,
+        "trivial": 257057,
+        "very_hard": 319298
+      }
+    },
+    {
+      "build_id": 8,
+      "corpus_group": "google",
+      "repo_name": "google/formal-conjectures",
+      "remote_url": "https://github.com/google-deepmind/formal-conjectures.git",
+      "indexed_commit_sha": "599cfdfc8758de33186b134b3da34563305b7e9c",
+      "disk_head_sha": "201c9bd9bc22d19467c3c8c980ab5b27c527f964",
+      "disk_commit_date": "2026-12-09",
+      "lean_toolchain": "leanprover/lean4:v4.33.1",
+      "file_count": 2230,
+      "total_declarations": 14633,
+      "clean_theorems": 4940,
+      "multihop_nontrivial": 1099,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 3054
+        },
+        {
+          "domain": "NumberTheory",
+          "count": 1075
+        },
+        {
+          "domain": "GraphTheory",
+          "count": 212
+        }
+      ],
+      "by_split": {
+        "test": 96,
+        "train": 4687,
+        "val": 157
+      },
+      "by_hop": {
+        "1_hop": 1233,
+        "2_3_hop": 1063,
+        "0_hop": 2178,
+        "4_8_hop": 451,
+        "9p_hop": 15
+      },
+      "by_difficulty": {
+        "medium": 1796,
+        "easy": 2195,
+        "trivial": 217,
+        "hard": 625,
+        "very_hard": 107
+      }
+    },
+    {
+      "build_id": 50,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-2026",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-2026.git",
+      "indexed_commit_sha": "8cd73ceae7ea5b64c09aafdc37ce69971b5175cc",
+      "disk_head_sha": "8cd73ceae7ea5b64c09aafdc37ce69971b5175cc",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 42092,
+      "total_declarations": 1966084,
+      "clean_theorems": 1601180,
+      "multihop_nontrivial": 659509,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 1140613
+        },
+        {
+          "domain": "Analysis",
+          "count": 128168
+        },
+        {
+          "domain": "Algebra",
+          "count": 81505
+        }
+      ],
+      "by_split": {
+        "test": 47192,
+        "train": 1510608,
+        "val": 43380
+      },
+      "by_hop": {
+        "0_hop": 301730,
+        "1_hop": 396438,
+        "2_3_hop": 513525,
+        "4_8_hop": 344194,
+        "9p_hop": 45293
+      },
+      "by_difficulty": {
+        "easy": 446816,
+        "hard": 289704,
+        "medium": 586793,
+        "trivial": 124572,
+        "very_hard": 153295
+      }
+    },
+    {
+      "build_id": 49,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-2025",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-2025.git",
+      "indexed_commit_sha": "9723d7c647bd42b3c8f451f3913d535195da94a2",
+      "disk_head_sha": "9723d7c647bd42b3c8f451f3913d535195da94a2",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 36817,
+      "total_declarations": 1670694,
+      "clean_theorems": 1364538,
+      "multihop_nontrivial": 542348,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 961485
+        },
+        {
+          "domain": "Analysis",
+          "count": 116868
+        },
+        {
+          "domain": "Algebra",
+          "count": 67230
+        }
+      ],
+      "by_split": {
+        "test": 41464,
+        "train": 1274558,
+        "val": 48516
+      },
+      "by_hop": {
+        "0_hop": 273204,
+        "1_hop": 343250,
+        "2_3_hop": 433035,
+        "4_8_hop": 281830,
+        "9p_hop": 33219
+      },
+      "by_difficulty": {
+        "easy": 370233,
+        "hard": 250806,
+        "medium": 504034,
+        "trivial": 104730,
+        "very_hard": 134735
+      }
+    },
+    {
+      "build_id": 48,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-2024",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-2024.git",
+      "indexed_commit_sha": "f54240219dccbd2a3aeddb0ced92be0e4e48a41e",
+      "disk_head_sha": "f54240219dccbd2a3aeddb0ced92be0e4e48a41e",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 35021,
+      "total_declarations": 1630708,
+      "clean_theorems": 1323339,
+      "multihop_nontrivial": 533810,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 931542
+        },
+        {
+          "domain": "Analysis",
+          "count": 107974
+        },
+        {
+          "domain": "Algebra",
+          "count": 75378
+        }
+      ],
+      "by_split": {
+        "test": 36902,
+        "train": 1246032,
+        "val": 40405
+      },
+      "by_hop": {
+        "0_hop": 257042,
+        "1_hop": 332854,
+        "2_3_hop": 421654,
+        "4_8_hop": 277632,
+        "9p_hop": 34157
+      },
+      "by_difficulty": {
+        "easy": 359491,
+        "hard": 242501,
+        "medium": 489834,
+        "trivial": 100484,
+        "very_hard": 131029
+      }
+    },
+    {
+      "build_id": 47,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-2023",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-2023.git",
+      "indexed_commit_sha": "1e4c7d23e361139bdff36f2cbcafacf8fba34ad2",
+      "disk_head_sha": "1e4c7d23e361139bdff36f2cbcafacf8fba34ad2",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 30777,
+      "total_declarations": 1402813,
+      "clean_theorems": 1140393,
+      "multihop_nontrivial": 454573,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 798486
+        },
+        {
+          "domain": "Analysis",
+          "count": 91830
+        },
+        {
+          "domain": "Algebra",
+          "count": 68152
+        }
+      ],
+      "by_split": {
+        "test": 36278,
+        "train": 1062374,
+        "val": 41741
+      },
+      "by_hop": {
+        "0_hop": 226318,
+        "1_hop": 284688,
+        "2_3_hop": 364579,
+        "4_8_hop": 236267,
+        "9p_hop": 28541
+      },
+      "by_difficulty": {
+        "easy": 306251,
+        "hard": 210446,
+        "medium": 420573,
+        "trivial": 89131,
+        "very_hard": 113992
+      }
+    },
+    {
+      "build_id": 46,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-2022",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-2022.git",
+      "indexed_commit_sha": "52d0e0da7256318b16298f175e93b54a529e2bbd",
+      "disk_head_sha": "52d0e0da7256318b16298f175e93b54a529e2bbd",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 26442,
+      "total_declarations": 1184951,
+      "clean_theorems": 968301,
+      "multihop_nontrivial": 385717,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 676176
+        },
+        {
+          "domain": "Analysis",
+          "count": 84559
+        },
+        {
+          "domain": "Algebra",
+          "count": 54056
+        }
+      ],
+      "by_split": {
+        "test": 25622,
+        "train": 916638,
+        "val": 26041
+      },
+      "by_hop": {
+        "0_hop": 194145,
+        "1_hop": 242092,
+        "2_3_hop": 307796,
+        "4_8_hop": 199368,
+        "9p_hop": 24900
+      },
+      "by_difficulty": {
+        "easy": 261652,
+        "hard": 178071,
+        "medium": 358846,
+        "trivial": 72487,
+        "very_hard": 97245
+      }
+    },
+    {
+      "build_id": 44,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-2020",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-2020.git",
+      "indexed_commit_sha": "342492a20651e670a8f1390efded7cc0f9f37a10",
+      "disk_head_sha": "342492a20651e670a8f1390efded7cc0f9f37a10",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 5681,
+      "total_declarations": 259479,
+      "clean_theorems": 212531,
+      "multihop_nontrivial": 82851,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 148442
+        },
+        {
+          "domain": "Analysis",
+          "count": 18009
+        },
+        {
+          "domain": "Algebra",
+          "count": 12815
+        }
+      ],
+      "by_split": {
+        "test": 6684,
+        "train": 196429,
+        "val": 9418
+      },
+      "by_hop": {
+        "0_hop": 43352,
+        "1_hop": 54282,
+        "2_3_hop": 66269,
+        "4_8_hop": 43444,
+        "9p_hop": 5184
+      },
+      "by_difficulty": {
+        "easy": 57861,
+        "hard": 39613,
+        "medium": 77643,
+        "trivial": 15905,
+        "very_hard": 21509
+      }
+    },
+    {
+      "build_id": 45,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-2021",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-2021.git",
+      "indexed_commit_sha": "d4ca9d07245d647a7eda14468002f2cd8b870042",
+      "disk_head_sha": "d4ca9d07245d647a7eda14468002f2cd8b870042",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 3228,
+      "total_declarations": 144515,
+      "clean_theorems": 118448,
+      "multihop_nontrivial": 47407,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 84126
+        },
+        {
+          "domain": "Analysis",
+          "count": 8702
+        },
+        {
+          "domain": "Algebra",
+          "count": 6859
+        }
+      ],
+      "by_split": {
+        "test": 2877,
+        "train": 111240,
+        "val": 4331
+      },
+      "by_hop": {
+        "0_hop": 23039,
+        "1_hop": 30046,
+        "2_3_hop": 37899,
+        "4_8_hop": 24318,
+        "9p_hop": 3146
+      },
+      "by_difficulty": {
+        "easy": 31899,
+        "hard": 21758,
+        "medium": 43487,
+        "trivial": 9309,
+        "very_hard": 11995
+      }
+    },
+    {
+      "build_id": 43,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-2019",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-2019.git",
+      "indexed_commit_sha": "9274a67ceb38922703dd3db367e7e84302c83026",
+      "disk_head_sha": "9274a67ceb38922703dd3db367e7e84302c83026",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 2579,
+      "total_declarations": 117184,
+      "clean_theorems": 94791,
+      "multihop_nontrivial": 36143,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 65655
+        },
+        {
+          "domain": "Analysis",
+          "count": 6867
+        },
+        {
+          "domain": "Algebra",
+          "count": 5503
+        }
+      ],
+      "by_split": {
+        "test": 3815,
+        "train": 87565,
+        "val": 3411
+      },
+      "by_hop": {
+        "0_hop": 20513,
+        "1_hop": 23780,
+        "2_3_hop": 29527,
+        "4_8_hop": 18962,
+        "9p_hop": 2009
+      },
+      "by_difficulty": {
+        "easy": 25147,
+        "hard": 17610,
+        "medium": 35096,
+        "very_hard": 9959,
+        "trivial": 6979
+      }
+    },
+    {
+      "build_id": 42,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-2018",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-2018.git",
+      "indexed_commit_sha": "f049b067bc61c28892c6aa83ca78c45e88ed4389",
+      "disk_head_sha": "f049b067bc61c28892c6aa83ca78c45e88ed4389",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 1790,
+      "total_declarations": 74820,
+      "clean_theorems": 60618,
+      "multihop_nontrivial": 22129,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 42959
+        },
+        {
+          "domain": "Analysis",
+          "count": 4668
+        },
+        {
+          "domain": "GraphTheory",
+          "count": 3336
+        }
+      ],
+      "by_split": {
+        "test": 2517,
+        "train": 56884,
+        "val": 1217
+      },
+      "by_hop": {
+        "0_hop": 12996,
+        "1_hop": 15879,
+        "2_3_hop": 18951,
+        "4_8_hop": 11750,
+        "9p_hop": 1042
+      },
+      "by_difficulty": {
+        "easy": 16164,
+        "hard": 11195,
+        "medium": 21913,
+        "trivial": 4441,
+        "very_hard": 6905
+      }
+    },
+    {
+      "build_id": 41,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-2017",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-2017.git",
+      "indexed_commit_sha": "694903d867ac6dd71a1f6e1deead8a460dfb68af",
+      "disk_head_sha": "694903d867ac6dd71a1f6e1deead8a460dfb68af",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 1194,
+      "total_declarations": 55622,
+      "clean_theorems": 44729,
+      "multihop_nontrivial": 16813,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 30545
+        },
+        {
+          "domain": "Analysis",
+          "count": 4318
+        },
+        {
+          "domain": "Algebra",
+          "count": 2750
+        }
+      ],
+      "by_split": {
+        "test": 2179,
+        "train": 38960,
+        "val": 3590
+      },
+      "by_hop": {
+        "0_hop": 9440,
+        "1_hop": 11587,
+        "2_3_hop": 14127,
+        "4_8_hop": 8410,
+        "9p_hop": 1165
+      },
+      "by_difficulty": {
+        "easy": 12052,
+        "hard": 8144,
+        "very_hard": 4586,
+        "medium": 16668,
+        "trivial": 3279
+      }
+    },
+    {
+      "build_id": 39,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-2015",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-2015.git",
+      "indexed_commit_sha": "86526e0c537b5df6b755a4ef734b7e76619cf309",
+      "disk_head_sha": "86526e0c537b5df6b755a4ef734b7e76619cf309",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 1107,
+      "total_declarations": 51180,
+      "clean_theorems": 42064,
+      "multihop_nontrivial": 16281,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 30211
+        },
+        {
+          "domain": "Algebra",
+          "count": 2824
+        },
+        {
+          "domain": "GraphTheory",
+          "count": 2723
+        }
+      ],
+      "by_split": {
+        "test": 1449,
+        "train": 39087,
+        "val": 1528
+      },
+      "by_hop": {
+        "0_hop": 9062,
+        "1_hop": 10165,
+        "2_3_hop": 12881,
+        "4_8_hop": 8754,
+        "9p_hop": 1202
+      },
+      "by_difficulty": {
+        "hard": 7913,
+        "trivial": 3201,
+        "easy": 11047,
+        "medium": 15635,
+        "very_hard": 4268
+      }
+    },
+    {
+      "build_id": 38,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-2014",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-2014.git",
+      "indexed_commit_sha": "ebc9ccaf8547b33b47219f47a4171d6a061847c5",
+      "disk_head_sha": "ebc9ccaf8547b33b47219f47a4171d6a061847c5",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 1012,
+      "total_declarations": 46378,
+      "clean_theorems": 38048,
+      "multihop_nontrivial": 15044,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 28935
+        },
+        {
+          "domain": "Algebra",
+          "count": 2689
+        },
+        {
+          "domain": "Analysis",
+          "count": 2412
+        }
+      ],
+      "by_split": {
+        "test": 1409,
+        "train": 34392,
+        "val": 2247
+      },
+      "by_hop": {
+        "0_hop": 7957,
+        "1_hop": 9017,
+        "2_3_hop": 11711,
+        "4_8_hop": 8230,
+        "9p_hop": 1133
+      },
+      "by_difficulty": {
+        "easy": 9747,
+        "hard": 7205,
+        "medium": 14163,
+        "trivial": 2930,
+        "very_hard": 4003
+      }
+    },
+    {
+      "build_id": 40,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-2016",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-2016.git",
+      "indexed_commit_sha": "3d3df5b702825f17f4224e2964643138b20abd8e",
+      "disk_head_sha": "3d3df5b702825f17f4224e2964643138b20abd8e",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 955,
+      "total_declarations": 42253,
+      "clean_theorems": 33613,
+      "multihop_nontrivial": 13729,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 22427
+        },
+        {
+          "domain": "Algebra",
+          "count": 3022
+        },
+        {
+          "domain": "Analysis",
+          "count": 2512
+        }
+      ],
+      "by_split": {
+        "test": 986,
+        "train": 31942,
+        "val": 685
+      },
+      "by_hop": {
+        "0_hop": 6263,
+        "1_hop": 7985,
+        "2_3_hop": 11096,
+        "4_8_hop": 7235,
+        "9p_hop": 1034
+      },
+      "by_difficulty": {
+        "easy": 9444,
+        "hard": 5931,
+        "medium": 11941,
+        "trivial": 2804,
+        "very_hard": 3493
+      }
+    },
+    {
+      "build_id": 36,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-2012",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-2012.git",
+      "indexed_commit_sha": "8fd37c9adafdec579e1d0cce4bcc3e158d14b907",
+      "disk_head_sha": "8fd37c9adafdec579e1d0cce4bcc3e158d14b907",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 727,
+      "total_declarations": 31656,
+      "clean_theorems": 26425,
+      "multihop_nontrivial": 10417,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 17775
+        },
+        {
+          "domain": "Analysis",
+          "count": 3108
+        },
+        {
+          "domain": "Algebra",
+          "count": 1352
+        }
+      ],
+      "by_split": {
+        "test": 1426,
+        "train": 24468,
+        "val": 531
+      },
+      "by_hop": {
+        "0_hop": 5474,
+        "1_hop": 6559,
+        "2_3_hop": 8328,
+        "4_8_hop": 5445,
+        "9p_hop": 619
+      },
+      "by_difficulty": {
+        "easy": 6952,
+        "hard": 5015,
+        "medium": 9850,
+        "trivial": 1978,
+        "very_hard": 2630
+      }
+    },
+    {
+      "build_id": 37,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-2013",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-2013.git",
+      "indexed_commit_sha": "550824a976dc26769b432fc5d66efff5976c7eb6",
+      "disk_head_sha": "550824a976dc26769b432fc5d66efff5976c7eb6",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 722,
+      "total_declarations": 30951,
+      "clean_theorems": 25485,
+      "multihop_nontrivial": 8934,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 17155
+        },
+        {
+          "domain": "Algebra",
+          "count": 1799
+        },
+        {
+          "domain": "Analysis",
+          "count": 1791
+        }
+      ],
+      "by_split": {
+        "test": 479,
+        "train": 24665,
+        "val": 341
+      },
+      "by_hop": {
+        "0_hop": 5985,
+        "1_hop": 6631,
+        "2_3_hop": 7858,
+        "4_8_hop": 4647,
+        "9p_hop": 364
+      },
+      "by_difficulty": {
+        "easy": 6623,
+        "hard": 5071,
+        "medium": 9489,
+        "trivial": 1579,
+        "very_hard": 2723
+      }
+    },
+    {
+      "build_id": 34,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-2010",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-2010.git",
+      "indexed_commit_sha": "fce07941ab404b8455757e9f1cc73bd5e43565b3",
+      "disk_head_sha": "fce07941ab404b8455757e9f1cc73bd5e43565b3",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 658,
+      "total_declarations": 27948,
+      "clean_theorems": 22872,
+      "multihop_nontrivial": 8135,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 16167
+        },
+        {
+          "domain": "Analysis",
+          "count": 2328
+        },
+        {
+          "domain": "Algebra",
+          "count": 1688
+        }
+      ],
+      "by_split": {
+        "test": 174,
+        "train": 21284,
+        "val": 1414
+      },
+      "by_hop": {
+        "0_hop": 5181,
+        "1_hop": 5737,
+        "2_3_hop": 6933,
+        "4_8_hop": 4445,
+        "9p_hop": 576
+      },
+      "by_difficulty": {
+        "easy": 5960,
+        "trivial": 1781,
+        "medium": 8144,
+        "hard": 4293,
+        "very_hard": 2694
+      }
+    },
+    {
+      "build_id": 35,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-2011",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-2011.git",
+      "indexed_commit_sha": "21319a761c2cd4756ca2b5c301849058c6bc8737",
+      "disk_head_sha": "21319a761c2cd4756ca2b5c301849058c6bc8737",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 454,
+      "total_declarations": 20424,
+      "clean_theorems": 16804,
+      "multihop_nontrivial": 6901,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 11668
+        },
+        {
+          "domain": "Analysis",
+          "count": 1534
+        },
+        {
+          "domain": "Geometry",
+          "count": 960
+        }
+      ],
+      "by_split": {
+        "test": 613,
+        "train": 15968,
+        "val": 223
+      },
+      "by_hop": {
+        "0_hop": 3098,
+        "1_hop": 4135,
+        "2_3_hop": 5313,
+        "4_8_hop": 3670,
+        "9p_hop": 588
+      },
+      "by_difficulty": {
+        "hard": 3138,
+        "medium": 5981,
+        "trivial": 1285,
+        "very_hard": 1713,
+        "easy": 4687
+      }
+    },
+    {
+      "build_id": 33,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-2009",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-2009.git",
+      "indexed_commit_sha": "984392471057eaae920a53ee1d17efe5a0e58224",
+      "disk_head_sha": "984392471057eaae920a53ee1d17efe5a0e58224",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 489,
+      "total_declarations": 20073,
+      "clean_theorems": 16368,
+      "multihop_nontrivial": 6454,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 11389
+        },
+        {
+          "domain": "Analysis",
+          "count": 1798
+        },
+        {
+          "domain": "Algebra",
+          "count": 1191
+        }
+      ],
+      "by_split": {
+        "test": 240,
+        "train": 16128
+      },
+      "by_hop": {
+        "0_hop": 3225,
+        "1_hop": 4037,
+        "2_3_hop": 5458,
+        "4_8_hop": 3220,
+        "9p_hop": 428
+      },
+      "by_difficulty": {
+        "easy": 4401,
+        "hard": 2984,
+        "medium": 6065,
+        "trivial": 1170,
+        "very_hard": 1748
+      }
+    },
+    {
+      "build_id": 32,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-2008",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-2008.git",
+      "indexed_commit_sha": "f350ee0841943bc3517626f0c3b6fc75730b0f26",
+      "disk_head_sha": "f350ee0841943bc3517626f0c3b6fc75730b0f26",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 314,
+      "total_declarations": 14053,
+      "clean_theorems": 11850,
+      "multihop_nontrivial": 4489,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 7678
+        },
+        {
+          "domain": "Algebra",
+          "count": 1050
+        },
+        {
+          "domain": "Probability",
+          "count": 1007
+        }
+      ],
+      "by_split": {
+        "train": 11669,
+        "val": 181
+      },
+      "by_hop": {
+        "0_hop": 2704,
+        "1_hop": 3003,
+        "2_3_hop": 3482,
+        "4_8_hop": 2290,
+        "9p_hop": 371
+      },
+      "by_difficulty": {
+        "easy": 3199,
+        "hard": 2170,
+        "medium": 4590,
+        "trivial": 722,
+        "very_hard": 1169
+      }
+    },
+    {
+      "build_id": 29,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-2005",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-2005.git",
+      "indexed_commit_sha": "652a0aa3789797ea6e9a5fe0b15efe837a1cb026",
+      "disk_head_sha": "652a0aa3789797ea6e9a5fe0b15efe837a1cb026",
+      "disk_commit_date": "2026-12-05",
+      "lean_toolchain": "unknown",
+      "file_count": 13,
+      "total_declarations": 848,
+      "clean_theorems": 644,
+      "multihop_nontrivial": 303,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 302
+        },
+        {
+          "domain": "GraphTheory",
+          "count": 195
+        },
+        {
+          "domain": "Algebra",
+          "count": 78
+        }
+      ],
+      "by_split": {
+        "train": 644
+      },
+      "by_hop": {
+        "0_hop": 89,
+        "1_hop": 167,
+        "2_3_hop": 247,
+        "4_8_hop": 141
+      },
+      "by_difficulty": {
+        "easy": 174,
+        "medium": 233,
+        "trivial": 69,
+        "hard": 118,
+        "very_hard": 50
+      }
+    },
+    {
+      "build_id": 31,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-2007",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-2007.git",
+      "indexed_commit_sha": "e2df9586ada391360da4a14ac17f3db7b861f13e",
+      "disk_head_sha": "e2df9586ada391360da4a14ac17f3db7b861f13e",
+      "disk_commit_date": "2026-12-05",
+      "lean_toolchain": "unknown",
+      "file_count": 20,
+      "total_declarations": 745,
+      "clean_theorems": 626,
+      "multihop_nontrivial": 299,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 427
+        },
+        {
+          "domain": "Geometry",
+          "count": 85
+        },
+        {
+          "domain": "Probability",
+          "count": 42
+        }
+      ],
+      "by_split": {
+        "train": 626
+      },
+      "by_hop": {
+        "0_hop": 112,
+        "1_hop": 163,
+        "2_3_hop": 208,
+        "4_8_hop": 127,
+        "9p_hop": 16
+      },
+      "by_difficulty": {
+        "easy": 186,
+        "medium": 280,
+        "hard": 108,
+        "very_hard": 21,
+        "trivial": 31
+      }
+    },
+    {
+      "build_id": 30,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-2006",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-2006.git",
+      "indexed_commit_sha": "757af3fad4131864cc573886de10914df312bbda",
+      "disk_head_sha": "757af3fad4131864cc573886de10914df312bbda",
+      "disk_commit_date": "2026-12-05",
+      "lean_toolchain": "unknown",
+      "file_count": 15,
+      "total_declarations": 676,
+      "clean_theorems": 541,
+      "multihop_nontrivial": 181,
+      "top_domains": [
+        {
+          "domain": "Algebra",
+          "count": 247
+        },
+        {
+          "domain": "Other",
+          "count": 147
+        },
+        {
+          "domain": "Combinatorics",
+          "count": 82
+        }
+      ],
+      "by_split": {
+        "train": 541
+      },
+      "by_hop": {
+        "0_hop": 124,
+        "1_hop": 136,
+        "2_3_hop": 183,
+        "4_8_hop": 91,
+        "9p_hop": 7
+      },
+      "by_difficulty": {
+        "easy": 114,
+        "hard": 117,
+        "medium": 220,
+        "very_hard": 75,
+        "trivial": 15
+      }
+    },
+    {
+      "build_id": 25,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-2001",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-2001.git",
+      "indexed_commit_sha": "3ee79061ba12c2bb12830076bc77b23c5e0c3fdb",
+      "disk_head_sha": "3ee79061ba12c2bb12830076bc77b23c5e0c3fdb",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 17,
+      "total_declarations": 535,
+      "clean_theorems": 431,
+      "multihop_nontrivial": 119,
+      "top_domains": [
+        {
+          "domain": "Algebra",
+          "count": 354
+        },
+        {
+          "domain": "NumberTheory",
+          "count": 42
+        },
+        {
+          "domain": "Analysis",
+          "count": 35
+        }
+      ],
+      "by_split": {
+        "val": 431
+      },
+      "by_hop": {
+        "0_hop": 116,
+        "1_hop": 102,
+        "2_3_hop": 118,
+        "4_8_hop": 84,
+        "9p_hop": 11
+      },
+      "by_difficulty": {
+        "easy": 55,
+        "hard": 108,
+        "medium": 150,
+        "trivial": 25,
+        "very_hard": 93
+      }
+    },
+    {
+      "build_id": 28,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-2004",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-2004.git",
+      "indexed_commit_sha": "7e49e8b85c697f4a34af3ca8995153abd9ec0f49",
+      "disk_head_sha": "7e49e8b85c697f4a34af3ca8995153abd9ec0f49",
+      "disk_commit_date": "2026-12-05",
+      "lean_toolchain": "unknown",
+      "file_count": 12,
+      "total_declarations": 434,
+      "clean_theorems": 345,
+      "multihop_nontrivial": 113,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 262
+        },
+        {
+          "domain": "Optimization",
+          "count": 29
+        },
+        {
+          "domain": "Probability",
+          "count": 28
+        }
+      ],
+      "by_split": {
+        "train": 345
+      },
+      "by_hop": {
+        "0_hop": 65,
+        "1_hop": 101,
+        "2_3_hop": 115,
+        "4_8_hop": 58,
+        "9p_hop": 6
+      },
+      "by_difficulty": {
+        "easy": 94,
+        "hard": 44,
+        "medium": 131,
+        "very_hard": 58,
+        "trivial": 18
+      }
+    },
+    {
+      "build_id": 26,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-2002",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-2002.git",
+      "indexed_commit_sha": "d094cce4294edbe082ba961c4bfffc83d34253d4",
+      "disk_head_sha": "d094cce4294edbe082ba961c4bfffc83d34253d4",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 9,
+      "total_declarations": 383,
+      "clean_theorems": 340,
+      "multihop_nontrivial": 91,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 212
+        },
+        {
+          "domain": "Combinatorics",
+          "count": 128
+        }
+      ],
+      "by_split": {
+        "train": 340
+      },
+      "by_hop": {
+        "0_hop": 110,
+        "1_hop": 86,
+        "2_3_hop": 81,
+        "4_8_hop": 62,
+        "9p_hop": 1
+      },
+      "by_difficulty": {
+        "easy": 92,
+        "hard": 59,
+        "medium": 121,
+        "trivial": 18,
+        "very_hard": 50
+      }
+    },
+    {
+      "build_id": 23,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-1990s",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-1990s.git",
+      "indexed_commit_sha": "b7d574de39a34abc00f1770daaf1a3cda42aa588",
+      "disk_head_sha": "b7d574de39a34abc00f1770daaf1a3cda42aa588",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 9,
+      "total_declarations": 379,
+      "clean_theorems": 291,
+      "multihop_nontrivial": 78,
+      "top_domains": [
+        {
+          "domain": "Analysis",
+          "count": 221
+        },
+        {
+          "domain": "Other",
+          "count": 70
+        }
+      ],
+      "by_split": {
+        "test": 221,
+        "val": 70
+      },
+      "by_hop": {
+        "0_hop": 69,
+        "1_hop": 92,
+        "2_3_hop": 87,
+        "4_8_hop": 37,
+        "9p_hop": 6
+      },
+      "by_difficulty": {
+        "easy": 61,
+        "hard": 61,
+        "medium": 100,
+        "very_hard": 63,
+        "trivial": 6
+      }
+    },
+    {
+      "build_id": 24,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-2000",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-2000.git",
+      "indexed_commit_sha": "73e6f75e0a15d451610945b21d6dfc7932efaa57",
+      "disk_head_sha": "73e6f75e0a15d451610945b21d6dfc7932efaa57",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 11,
+      "total_declarations": 293,
+      "clean_theorems": 275,
+      "multihop_nontrivial": 52,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 187
+        },
+        {
+          "domain": "Probability",
+          "count": 68
+        },
+        {
+          "domain": "Analysis",
+          "count": 20
+        }
+      ],
+      "by_split": {
+        "train": 275
+      },
+      "by_hop": {
+        "0_hop": 93,
+        "1_hop": 69,
+        "2_3_hop": 78,
+        "4_8_hop": 34,
+        "9p_hop": 1
+      },
+      "by_difficulty": {
+        "easy": 39,
+        "hard": 76,
+        "medium": 89,
+        "very_hard": 65,
+        "trivial": 6
+      }
+    },
+    {
+      "build_id": 18,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-1940s",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-1940s.git",
+      "indexed_commit_sha": "6a915694333b15777301311d60ef9cdfc3259baf",
+      "disk_head_sha": "6a915694333b15777301311d60ef9cdfc3259baf",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 5,
+      "total_declarations": 242,
+      "clean_theorems": 207,
+      "multihop_nontrivial": 55,
+      "top_domains": [
+        {
+          "domain": "Probability",
+          "count": 207
+        }
+      ],
+      "by_split": {
+        "test": 107,
+        "train": 100
+      },
+      "by_hop": {
+        "0_hop": 65,
+        "1_hop": 50,
+        "2_3_hop": 50,
+        "4_8_hop": 41,
+        "9p_hop": 1
+      },
+      "by_difficulty": {
+        "easy": 54,
+        "hard": 37,
+        "medium": 56,
+        "trivial": 17,
+        "very_hard": 43
+      }
+    },
+    {
+      "build_id": 27,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-2003",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-2003.git",
+      "indexed_commit_sha": "6d15decc6cf69f74a7602cd03658a45daee55fe0",
+      "disk_head_sha": "6d15decc6cf69f74a7602cd03658a45daee55fe0",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 5,
+      "total_declarations": 185,
+      "clean_theorems": 139,
+      "multihop_nontrivial": 44,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 69
+        },
+        {
+          "domain": "Probability",
+          "count": 36
+        },
+        {
+          "domain": "Combinatorics",
+          "count": 22
+        }
+      ],
+      "by_split": {
+        "train": 139
+      },
+      "by_hop": {
+        "0_hop": 18,
+        "1_hop": 49,
+        "2_3_hop": 35,
+        "4_8_hop": 35,
+        "9p_hop": 2
+      },
+      "by_difficulty": {
+        "hard": 29,
+        "medium": 40,
+        "very_hard": 18,
+        "easy": 40,
+        "trivial": 12
+      }
+    },
+    {
+      "build_id": 22,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-1980s",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-1980s.git",
+      "indexed_commit_sha": "b1afa63019f3e5dfa6d504b8027203fa4c617967",
+      "disk_head_sha": "b1afa63019f3e5dfa6d504b8027203fa4c617967",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 8,
+      "total_declarations": 161,
+      "clean_theorems": 143,
+      "multihop_nontrivial": 26,
+      "top_domains": [
+        {
+          "domain": "Analysis",
+          "count": 143
+        }
+      ],
+      "by_split": {
+        "train": 143
+      },
+      "by_hop": {
+        "0_hop": 35,
+        "1_hop": 52,
+        "2_3_hop": 41,
+        "4_8_hop": 15
+      },
+      "by_difficulty": {
+        "easy": 35,
+        "hard": 25,
+        "medium": 48,
+        "very_hard": 30,
+        "trivial": 5
+      }
+    },
+    {
+      "build_id": 17,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-1930s",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-1930s.git",
+      "indexed_commit_sha": "2c6f4c640b8b4476e33b6a16f192b2d7f719846b",
+      "disk_head_sha": "2c6f4c640b8b4476e33b6a16f192b2d7f719846b",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 4,
+      "total_declarations": 150,
+      "clean_theorems": 132,
+      "multihop_nontrivial": 59,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 132
+        }
+      ],
+      "by_split": {
+        "train": 132
+      },
+      "by_hop": {
+        "0_hop": 29,
+        "1_hop": 14,
+        "2_3_hop": 34,
+        "4_8_hop": 53,
+        "9p_hop": 2
+      },
+      "by_difficulty": {
+        "easy": 21,
+        "hard": 25,
+        "medium": 53,
+        "very_hard": 22,
+        "trivial": 11
+      }
+    },
+    {
+      "build_id": 11,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-1600s",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-1600s.git",
+      "indexed_commit_sha": "a2533c9edb3492c9cf3045e0582d6b6122f28ee6",
+      "disk_head_sha": "a2533c9edb3492c9cf3045e0582d6b6122f28ee6",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 2,
+      "total_declarations": 145,
+      "clean_theorems": 129,
+      "multihop_nontrivial": 60,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 129
+        }
+      ],
+      "by_split": {
+        "train": 129
+      },
+      "by_hop": {
+        "0_hop": 14,
+        "1_hop": 28,
+        "2_3_hop": 41,
+        "4_8_hop": 46
+      },
+      "by_difficulty": {
+        "easy": 35,
+        "hard": 29,
+        "medium": 45,
+        "trivial": 11,
+        "very_hard": 9
+      }
+    },
+    {
+      "build_id": 19,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-1950s",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-1950s.git",
+      "indexed_commit_sha": "246fa7c2bb8732909f4470416ec3585868e5aa2e",
+      "disk_head_sha": "246fa7c2bb8732909f4470416ec3585868e5aa2e",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 3,
+      "total_declarations": 139,
+      "clean_theorems": 130,
+      "multihop_nontrivial": 28,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 77
+        },
+        {
+          "domain": "Algebra",
+          "count": 53
+        }
+      ],
+      "by_split": {
+        "train": 130
+      },
+      "by_hop": {
+        "0_hop": 50,
+        "1_hop": 32,
+        "2_3_hop": 26,
+        "4_8_hop": 18,
+        "9p_hop": 4
+      },
+      "by_difficulty": {
+        "hard": 38,
+        "medium": 57,
+        "very_hard": 21,
+        "easy": 13,
+        "trivial": 1
+      }
+    },
+    {
+      "build_id": 15,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-1910s",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-1910s.git",
+      "indexed_commit_sha": "96058be6e80094c6c7df73dab8b12ff80f8e00a1",
+      "disk_head_sha": "96058be6e80094c6c7df73dab8b12ff80f8e00a1",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 2,
+      "total_declarations": 94,
+      "clean_theorems": 89,
+      "multihop_nontrivial": 41,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 89
+        }
+      ],
+      "by_split": {
+        "train": 89
+      },
+      "by_hop": {
+        "0_hop": 22,
+        "1_hop": 19,
+        "2_3_hop": 16,
+        "4_8_hop": 26,
+        "9p_hop": 6
+      },
+      "by_difficulty": {
+        "easy": 14,
+        "hard": 34,
+        "medium": 32,
+        "very_hard": 5,
+        "trivial": 4
+      }
+    },
+    {
+      "build_id": 10,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-1500s",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-1500s.git",
+      "indexed_commit_sha": "a49f5de47324c73e3a38fdb9ba207ad3d5e37c66",
+      "disk_head_sha": "a49f5de47324c73e3a38fdb9ba207ad3d5e37c66",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 1,
+      "total_declarations": 89,
+      "clean_theorems": 77,
+      "multihop_nontrivial": 13,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 77
+        }
+      ],
+      "by_split": {
+        "train": 77
+      },
+      "by_hop": {
+        "0_hop": 24,
+        "1_hop": 37,
+        "2_3_hop": 8,
+        "4_8_hop": 8
+      },
+      "by_difficulty": {
+        "easy": 16,
+        "hard": 10,
+        "medium": 40,
+        "trivial": 7,
+        "very_hard": 4
+      }
+    },
+    {
+      "build_id": 13,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-1800s",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-1800s.git",
+      "indexed_commit_sha": "7857b1c3623547b02dc8e472f6eeb6be57127f64",
+      "disk_head_sha": "7857b1c3623547b02dc8e472f6eeb6be57127f64",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 1,
+      "total_declarations": 86,
+      "clean_theorems": 69,
+      "multihop_nontrivial": 46,
+      "top_domains": [
+        {
+          "domain": "NumberTheory",
+          "count": 69
+        }
+      ],
+      "by_split": {
+        "train": 69
+      },
+      "by_hop": {
+        "0_hop": 5,
+        "1_hop": 12,
+        "2_3_hop": 21,
+        "4_8_hop": 26,
+        "9p_hop": 5
+      },
+      "by_difficulty": {
+        "easy": 18,
+        "hard": 22,
+        "medium": 22,
+        "trivial": 2,
+        "very_hard": 5
+      }
+    },
+    {
+      "build_id": 14,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-1900s",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-1900s.git",
+      "indexed_commit_sha": "118d8141b2178555683afb5b45fc2494582ee1e3",
+      "disk_head_sha": "118d8141b2178555683afb5b45fc2494582ee1e3",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 2,
+      "total_declarations": 77,
+      "clean_theorems": 77,
+      "multihop_nontrivial": 14,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 77
+        }
+      ],
+      "by_split": {
+        "train": 77
+      },
+      "by_hop": {
+        "0_hop": 37,
+        "1_hop": 14,
+        "2_3_hop": 10,
+        "4_8_hop": 14,
+        "9p_hop": 2
+      },
+      "by_difficulty": {
+        "easy": 19,
+        "hard": 25,
+        "medium": 20,
+        "trivial": 5,
+        "very_hard": 8
+      }
+    },
+    {
+      "build_id": 21,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-1970s",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-1970s.git",
+      "indexed_commit_sha": "e0f57c3436928fd9e46200c30cff43fab4378a17",
+      "disk_head_sha": "e0f57c3436928fd9e46200c30cff43fab4378a17",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 1,
+      "total_declarations": 66,
+      "clean_theorems": 52,
+      "multihop_nontrivial": 26,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 52
+        }
+      ],
+      "by_split": {
+        "train": 52
+      },
+      "by_hop": {
+        "0_hop": 3,
+        "1_hop": 15,
+        "2_3_hop": 22,
+        "4_8_hop": 12
+      },
+      "by_difficulty": {
+        "medium": 25,
+        "easy": 8,
+        "hard": 11,
+        "very_hard": 8
+      }
+    },
+    {
+      "build_id": 16,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-1920s",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-1920s.git",
+      "indexed_commit_sha": "6e76d892bb0e04cd5a25474c12017cb676bcd207",
+      "disk_head_sha": "6e76d892bb0e04cd5a25474c12017cb676bcd207",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 1,
+      "total_declarations": 56,
+      "clean_theorems": 52,
+      "multihop_nontrivial": 6,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 52
+        }
+      ],
+      "by_split": {
+        "train": 52
+      },
+      "by_hop": {
+        "0_hop": 24,
+        "1_hop": 13,
+        "2_3_hop": 5,
+        "4_8_hop": 10
+      },
+      "by_difficulty": {
+        "easy": 8,
+        "hard": 18,
+        "medium": 12,
+        "trivial": 4,
+        "very_hard": 10
+      }
+    },
+    {
+      "build_id": 12,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-1700s",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-1700s.git",
+      "indexed_commit_sha": "b1e3dfc050440e6ebfefd17ae326a4163fd27468",
+      "disk_head_sha": "b1e3dfc050440e6ebfefd17ae326a4163fd27468",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 1,
+      "total_declarations": 54,
+      "clean_theorems": 54,
+      "multihop_nontrivial": 14,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 54
+        }
+      ],
+      "by_split": {
+        "train": 54
+      },
+      "by_hop": {
+        "0_hop": 17,
+        "1_hop": 7,
+        "2_3_hop": 12,
+        "4_8_hop": 14,
+        "9p_hop": 4
+      },
+      "by_difficulty": {
+        "easy": 7,
+        "hard": 13,
+        "medium": 31,
+        "very_hard": 3
+      }
+    },
+    {
+      "build_id": 51,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-pre1500",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-pre1500.git",
+      "indexed_commit_sha": "ff987f67291105abf3ad9b80a7748a1f9044f1a9",
+      "disk_head_sha": "ff987f67291105abf3ad9b80a7748a1f9044f1a9",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 1,
+      "total_declarations": 21,
+      "clean_theorems": 21,
+      "multihop_nontrivial": 2,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 21
+        }
+      ],
+      "by_split": {
+        "train": 21
+      },
+      "by_hop": {
+        "0_hop": 7,
+        "1_hop": 5,
+        "2_3_hop": 3,
+        "4_8_hop": 6
+      },
+      "by_difficulty": {
+        "easy": 4,
+        "hard": 3,
+        "medium": 11,
+        "trivial": 3
+      }
+    },
+    {
+      "build_id": 20,
+      "corpus_group": "google_formal_papers_shards",
+      "repo_name": "google-deepmind/formal-papers-1960s",
+      "remote_url": "https://github.com/google-deepmind/formal-papers-1960s.git",
+      "indexed_commit_sha": "5bd503d0d8dc448bfcef1d1c00b699ef909ef390",
+      "disk_head_sha": "5bd503d0d8dc448bfcef1d1c00b699ef909ef390",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "unknown",
+      "file_count": 1,
+      "total_declarations": 10,
+      "clean_theorems": 10,
+      "multihop_nontrivial": 1,
+      "top_domains": [
+        {
+          "domain": "Optimization",
+          "count": 10
+        }
+      ],
+      "by_split": {
+        "train": 10
+      },
+      "by_hop": {
+        "0_hop": 4,
+        "1_hop": 3,
+        "2_3_hop": 2,
+        "4_8_hop": 1
+      },
+      "by_difficulty": {
+        "easy": 1,
+        "hard": 4,
+        "very_hard": 3,
+        "medium": 2
+      }
+    },
+    {
+      "build_id": 52,
+      "corpus_group": "hunyuan",
+      "repo_name": "hunyuan/Hyra-results",
+      "remote_url": "https://github.com/Tencent-Hunyuan/Hyra-results.git",
+      "indexed_commit_sha": "c418ac717723e5d85bbfc80aa9e24d126dfe947a",
+      "disk_head_sha": "c418ac717723e5d85bbfc80aa9e24d126dfe947a",
+      "disk_commit_date": "2026-12-04",
+      "lean_toolchain": "unknown",
+      "file_count": 1727,
+      "total_declarations": 9146,
+      "clean_theorems": 4985,
+      "multihop_nontrivial": 973,
+      "top_domains": [
+        {
+          "domain": "Logic",
+          "count": 2676
+        },
+        {
+          "domain": "Other",
+          "count": 884
+        },
+        {
+          "domain": "Analysis",
+          "count": 654
+        }
+      ],
+      "by_split": {
+        "train": 4985
+      },
+      "by_hop": {
+        "0_hop": 2064,
+        "1_hop": 1560,
+        "2_3_hop": 1105,
+        "4_8_hop": 241,
+        "9p_hop": 15
+      },
+      "by_difficulty": {
+        "easy": 1123,
+        "hard": 1130,
+        "medium": 2107,
+        "trivial": 324,
+        "very_hard": 301
+      }
+    },
+    {
+      "build_id": 53,
+      "corpus_group": "hunyuan",
+      "repo_name": "hunyuan/hym140_hy4_trajectories",
+      "remote_url": "",
+      "indexed_commit_sha": "unknown",
+      "disk_head_sha": "",
+      "disk_commit_date": "",
+      "lean_toolchain": "unknown",
+      "file_count": 0,
+      "total_declarations": 0,
+      "clean_theorems": 0,
+      "multihop_nontrivial": 0,
+      "top_domains": [],
+      "by_split": {},
+      "by_hop": {},
+      "by_difficulty": {}
+    },
+    {
+      "build_id": 54,
+      "corpus_group": "moonshot_numina",
+      "repo_name": "moonshot_numina/CombiBench",
+      "remote_url": "https://github.com/MoonshotAI/CombiBench.git",
+      "indexed_commit_sha": "c67e4213597b1477351d9ef5ca37fb622084cc78",
+      "disk_head_sha": "c67e4213597b1477351d9ef5ca37fb622084cc78",
+      "disk_commit_date": "2026-06-15",
+      "lean_toolchain": "unknown",
+      "file_count": 201,
+      "total_declarations": 698,
+      "clean_theorems": 14,
+      "multihop_nontrivial": 2,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 8
+        },
+        {
+          "domain": "GraphTheory",
+          "count": 6
+        }
+      ],
+      "by_split": {
+        "train": 14
+      },
+      "by_hop": {
+        "0_hop": 6,
+        "1_hop": 6,
+        "2_3_hop": 1,
+        "4_8_hop": 1
+      },
+      "by_difficulty": {
+        "trivial": 8,
+        "easy": 4,
+        "medium": 2
+      }
+    },
+    {
+      "build_id": 56,
+      "corpus_group": "moonshot_numina",
+      "repo_name": "moonshot_numina/LeanGeo",
+      "remote_url": "https://github.com/project-numina/LeanGeo.git",
+      "indexed_commit_sha": "9212b89ef0cb08adb049b32f6332a1f2b9e551ab",
+      "disk_head_sha": "9212b89ef0cb08adb049b32f6332a1f2b9e551ab",
+      "disk_commit_date": "2025-08-26",
+      "lean_toolchain": "leanprover/lean4:v4.15.0",
+      "file_count": 232,
+      "total_declarations": 694,
+      "clean_theorems": 2,
+      "multihop_nontrivial": 0,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 2
+        }
+      ],
+      "by_split": {
+        "train": 2
+      },
+      "by_hop": {
+        "0_hop": 2
+      },
+      "by_difficulty": {
+        "hard": 2
+      }
+    },
+    {
+      "build_id": 57,
+      "corpus_group": "moonshot_numina",
+      "repo_name": "moonshot_numina/kimina-lean-server",
+      "remote_url": "https://github.com/project-numina/kimina-lean-server.git",
+      "indexed_commit_sha": "fb2393de3461db35eda4c714e3fd21187e92ec90",
+      "disk_head_sha": "fb2393de3461db35eda4c714e3fd21187e92ec90",
+      "disk_commit_date": "2026-01-11",
+      "lean_toolchain": "unknown",
+      "file_count": 106,
+      "total_declarations": 106,
+      "clean_theorems": 105,
+      "multihop_nontrivial": 0,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 103
+        },
+        {
+          "domain": "Logic",
+          "count": 2
+        }
+      ],
+      "by_split": {
+        "train": 105
+      },
+      "by_hop": {
+        "0_hop": 105
+      },
+      "by_difficulty": {
+        "trivial": 2,
+        "hard": 43,
+        "medium": 57,
+        "very_hard": 3
+      }
+    },
+    {
+      "build_id": 59,
+      "corpus_group": "moonshot_numina",
+      "repo_name": "moonshot_numina/numina-lean-agent",
+      "remote_url": "https://github.com/project-numina/numina-lean-agent.git",
+      "indexed_commit_sha": "1c9af8a52e715f22fede766425ba3d3b95526132",
+      "disk_head_sha": "1c9af8a52e715f22fede766425ba3d3b95526132",
+      "disk_commit_date": "2026-07-08",
+      "lean_toolchain": "unknown",
+      "file_count": 19,
+      "total_declarations": 30,
+      "clean_theorems": 1,
+      "multihop_nontrivial": 0,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 1
+        }
+      ],
+      "by_split": {
+        "train": 1
+      },
+      "by_hop": {
+        "0_hop": 1
+      },
+      "by_difficulty": {
+        "easy": 1
+      }
+    },
+    {
+      "build_id": 55,
+      "corpus_group": "moonshot_numina",
+      "repo_name": "moonshot_numina/Kimina-Prover-Preview",
+      "remote_url": "https://github.com/MoonshotAI/Kimina-Prover-Preview.git",
+      "indexed_commit_sha": "7abd61a5d9861bf5c15b195c216c1bb233ac32e4",
+      "disk_head_sha": "7abd61a5d9861bf5c15b195c216c1bb233ac32e4",
+      "disk_commit_date": "2025-07-10",
+      "lean_toolchain": "unknown",
+      "file_count": 0,
+      "total_declarations": 0,
+      "clean_theorems": 0,
+      "multihop_nontrivial": 0,
+      "top_domains": [],
+      "by_split": {},
+      "by_hop": {},
+      "by_difficulty": {}
+    },
+    {
+      "build_id": 58,
+      "corpus_group": "moonshot_numina",
+      "repo_name": "moonshot_numina/kimina-prover-rl",
+      "remote_url": "https://github.com/project-numina/kimina-prover-rl.git",
+      "indexed_commit_sha": "e16b605e8186614c685875c9b57eb19e841b521a",
+      "disk_head_sha": "e16b605e8186614c685875c9b57eb19e841b521a",
+      "disk_commit_date": "2025-08-14",
+      "lean_toolchain": "unknown",
+      "file_count": 0,
+      "total_declarations": 0,
+      "clean_theorems": 0,
+      "multihop_nontrivial": 0,
+      "top_domains": [],
+      "by_split": {},
+      "by_hop": {},
+      "by_difficulty": {}
+    },
+    {
+      "build_id": 60,
+      "corpus_group": "openai",
+      "repo_name": "openai/math",
+      "remote_url": "https://github.com/openai/math.git",
+      "indexed_commit_sha": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "disk_head_sha": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+      "disk_commit_date": "2026-12-04",
+      "lean_toolchain": "unknown",
+      "file_count": 191856,
+      "total_declarations": 3998721,
+      "clean_theorems": 2486977,
+      "multihop_nontrivial": 504117,
+      "top_domains": [
+        {
+          "domain": "GraphTheory",
+          "count": 944874
+        },
+        {
+          "domain": "Analysis",
+          "count": 359820
+        },
+        {
+          "domain": "Other",
+          "count": 272961
+        }
+      ],
+      "by_split": {
+        "test": 8149,
+        "train": 2342478,
+        "val": 136350
+      },
+      "by_hop": {
+        "0_hop": 583132,
+        "1_hop": 1027718,
+        "2_3_hop": 502125,
+        "4_8_hop": 319422,
+        "9p_hop": 54580
+      },
+      "by_difficulty": {
+        "easy": 478252,
+        "hard": 359493,
+        "medium": 529019,
+        "trivial": 1039647,
+        "very_hard": 80566
+      }
+    },
+    {
+      "build_id": 71,
+      "corpus_group": "self_canonleanbridge",
+      "repo_name": "synsis/CanonLeanBridge",
+      "remote_url": "git@github.com:synsis/CanonLeanBridge.git",
+      "indexed_commit_sha": "1f38652753f16ecb5568af68874988eee138a073",
+      "disk_head_sha": "1f38652753f16ecb5568af68874988eee138a073",
+      "disk_commit_date": "2026-12-07",
+      "lean_toolchain": "mixed",
+      "file_count": 245,
+      "total_declarations": 3837,
+      "clean_theorems": 2722,
+      "multihop_nontrivial": 704,
+      "top_domains": [
+        {
+          "domain": "NumberTheory",
+          "count": 1168
+        },
+        {
+          "domain": "Logic",
+          "count": 918
+        },
+        {
+          "domain": "GraphTheory",
+          "count": 288
+        }
+      ],
+      "by_split": {
+        "test": 101,
+        "train": 2491,
+        "val": 130
+      },
+      "by_hop": {
+        "0_hop": 666,
+        "1_hop": 676,
+        "2_3_hop": 808,
+        "4_8_hop": 557,
+        "9p_hop": 15
+      },
+      "by_difficulty": {
+        "hard": 643,
+        "medium": 766,
+        "very_hard": 605,
+        "easy": 407,
+        "trivial": 301
+      }
+    },
+    {
+      "build_id": 61,
+      "corpus_group": "teorth",
+      "repo_name": "teorth/IEANTN",
+      "remote_url": "https://github.com/teorth/IEANTN.git",
+      "indexed_commit_sha": "4563935db55f7193adc59793fb1e29430e635130",
+      "disk_head_sha": "4563935db55f7193adc59793fb1e29430e635130",
+      "disk_commit_date": "2026-12-06",
+      "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+      "file_count": 1199,
+      "total_declarations": 53700,
+      "clean_theorems": 46188,
+      "multihop_nontrivial": 15397,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 23682
+        },
+        {
+          "domain": "Logic",
+          "count": 19584
+        },
+        {
+          "domain": "NumberTheory",
+          "count": 1754
+        }
+      ],
+      "by_split": {
+        "test": 34,
+        "train": 46112,
+        "val": 42
+      },
+      "by_hop": {
+        "0_hop": 5842,
+        "1_hop": 17684,
+        "2_3_hop": 11684,
+        "4_8_hop": 5183,
+        "9p_hop": 5795
+      },
+      "by_difficulty": {
+        "easy": 19710,
+        "hard": 1967,
+        "medium": 8118,
+        "trivial": 15552,
+        "very_hard": 841
+      }
+    },
+    {
+      "build_id": 63,
+      "corpus_group": "teorth",
+      "repo_name": "teorth/equational_theories",
+      "remote_url": "https://github.com/teorth/equational_theories.git",
+      "indexed_commit_sha": "8328d7670ca8db44e00e33bd0e484853d8409bdf",
+      "disk_head_sha": "a56a5095024a358ca0a37652ca3fb218199a240a",
+      "disk_commit_date": "2026-12-08",
+      "lean_toolchain": "leanprover/lean4:v4.29.1",
+      "file_count": 1347,
+      "total_declarations": 16775,
+      "clean_theorems": 14282,
+      "multihop_nontrivial": 1453,
+      "top_domains": [
+        {
+          "domain": "Logic",
+          "count": 11914
+        },
+        {
+          "domain": "Algebra",
+          "count": 1666
+        },
+        {
+          "domain": "Combinatorics",
+          "count": 508
+        }
+      ],
+      "by_split": {
+        "test": 148,
+        "train": 14113,
+        "val": 21
+      },
+      "by_hop": {
+        "2_3_hop": 1166,
+        "1_hop": 12028,
+        "4_8_hop": 521,
+        "0_hop": 361,
+        "9p_hop": 206
+      },
+      "by_difficulty": {
+        "easy": 3076,
+        "hard": 1211,
+        "medium": 2891,
+        "trivial": 6700,
+        "very_hard": 404
+      }
+    },
+    {
+      "build_id": 62,
+      "corpus_group": "teorth",
+      "repo_name": "teorth/analysis",
+      "remote_url": "https://github.com/teorth/analysis.git",
+      "indexed_commit_sha": "554b68e71ada4b4af7d48e860179a67400fc4ec7",
+      "disk_head_sha": "554b68e71ada4b4af7d48e860179a67400fc4ec7",
+      "disk_commit_date": "2026-11-28",
+      "lean_toolchain": "leanprover/lean4:v4.36.0",
+      "file_count": 109,
+      "total_declarations": 3819,
+      "clean_theorems": 1202,
+      "multihop_nontrivial": 358,
+      "top_domains": [
+        {
+          "domain": "Analysis",
+          "count": 724
+        },
+        {
+          "domain": "Probability",
+          "count": 405
+        },
+        {
+          "domain": "NumberTheory",
+          "count": 72
+        }
+      ],
+      "by_split": {
+        "test": 32,
+        "train": 1107,
+        "val": 63
+      },
+      "by_hop": {
+        "0_hop": 371,
+        "1_hop": 293,
+        "2_3_hop": 295,
+        "4_8_hop": 211,
+        "9p_hop": 32
+      },
+      "by_difficulty": {
+        "easy": 344,
+        "medium": 309,
+        "trivial": 335,
+        "hard": 151,
+        "very_hard": 63
+      }
+    },
+    {
+      "build_id": 68,
+      "corpus_group": "teorth",
+      "repo_name": "teorth/pfr",
+      "remote_url": "https://github.com/teorth/pfr.git",
+      "indexed_commit_sha": "33488bffbe72da5f8939701e89d1ccc0d6954ce6",
+      "disk_head_sha": "33488bffbe72da5f8939701e89d1ccc0d6954ce6",
+      "disk_commit_date": "2026-12-04",
+      "lean_toolchain": "leanprover/lean4:v4.37.0-rc1",
+      "file_count": 74,
+      "total_declarations": 1032,
+      "clean_theorems": 902,
+      "multihop_nontrivial": 385,
+      "top_domains": [
+        {
+          "domain": "Probability",
+          "count": 546
+        },
+        {
+          "domain": "Other",
+          "count": 181
+        },
+        {
+          "domain": "Analysis",
+          "count": 96
+        }
+      ],
+      "by_split": {
+        "test": 18,
+        "train": 884
+      },
+      "by_hop": {
+        "0_hop": 172,
+        "1_hop": 150,
+        "2_3_hop": 175,
+        "4_8_hop": 169,
+        "9p_hop": 236
+      },
+      "by_difficulty": {
+        "easy": 158,
+        "trivial": 49,
+        "hard": 204,
+        "medium": 390,
+        "very_hard": 101
+      }
+    },
+    {
+      "build_id": 69,
+      "corpus_group": "teorth",
+      "repo_name": "teorth/sendov",
+      "remote_url": "https://github.com/teorth/sendov.git",
+      "indexed_commit_sha": "1ddea92d89f951a0a7cbbffa6c267cf7e6640b1d",
+      "disk_head_sha": "1ddea92d89f951a0a7cbbffa6c267cf7e6640b1d",
+      "disk_commit_date": "2026-08-19",
+      "lean_toolchain": "leanprover/lean4:v4.34.0-rc1",
+      "file_count": 80,
+      "total_declarations": 834,
+      "clean_theorems": 646,
+      "multihop_nontrivial": 252,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 643
+        },
+        {
+          "domain": "Optimization",
+          "count": 3
+        }
+      ],
+      "by_split": {
+        "test": 32,
+        "train": 599,
+        "val": 15
+      },
+      "by_hop": {
+        "0_hop": 240,
+        "1_hop": 116,
+        "2_3_hop": 121,
+        "4_8_hop": 52,
+        "9p_hop": 117
+      },
+      "by_difficulty": {
+        "easy": 96,
+        "medium": 256,
+        "trivial": 139,
+        "very_hard": 54,
+        "hard": 101
+      }
+    },
+    {
+      "build_id": 66,
+      "corpus_group": "teorth",
+      "repo_name": "teorth/expdb",
+      "remote_url": "https://github.com/teorth/expdb.git",
+      "indexed_commit_sha": "b6152785cc500eb1cb893d6799883d1f5aaff41b",
+      "disk_head_sha": "b6152785cc500eb1cb893d6799883d1f5aaff41b",
+      "disk_commit_date": "2026-12-05",
+      "lean_toolchain": "leanprover/lean4:v4.32.0",
+      "file_count": 40,
+      "total_declarations": 572,
+      "clean_theorems": 453,
+      "multihop_nontrivial": 244,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 313
+        },
+        {
+          "domain": "Analysis",
+          "count": 140
+        }
+      ],
+      "by_split": {
+        "test": 15,
+        "train": 430,
+        "val": 8
+      },
+      "by_hop": {
+        "0_hop": 57,
+        "1_hop": 59,
+        "2_3_hop": 125,
+        "4_8_hop": 156,
+        "9p_hop": 56
+      },
+      "by_difficulty": {
+        "medium": 152,
+        "hard": 133,
+        "very_hard": 78,
+        "easy": 72,
+        "trivial": 18
+      }
+    },
+    {
+      "build_id": 65,
+      "corpus_group": "teorth",
+      "repo_name": "teorth/estimate_tools",
+      "remote_url": "https://github.com/teorth/estimate_tools.git",
+      "indexed_commit_sha": "5e96894c15547821647e1fbacc5cd73c97facc1b",
+      "disk_head_sha": "5e96894c15547821647e1fbacc5cd73c97facc1b",
+      "disk_commit_date": "2026-06-28",
+      "lean_toolchain": "leanprover/lean4:v4.20.0-rc5",
+      "file_count": 17,
+      "total_declarations": 496,
+      "clean_theorems": 206,
+      "multihop_nontrivial": 68,
+      "top_domains": [
+        {
+          "domain": "Other",
+          "count": 100
+        },
+        {
+          "domain": "Analysis",
+          "count": 99
+        },
+        {
+          "domain": "Logic",
+          "count": 7
+        }
+      ],
+      "by_split": {
+        "test": 20,
+        "train": 186
+      },
+      "by_hop": {
+        "0_hop": 45,
+        "2_3_hop": 53,
+        "4_8_hop": 36,
+        "1_hop": 68,
+        "9p_hop": 4
+      },
+      "by_difficulty": {
+        "trivial": 75,
+        "medium": 50,
+        "easy": 69,
+        "hard": 10,
+        "very_hard": 2
+      }
+    },
+    {
+      "build_id": 70,
+      "corpus_group": "teorth",
+      "repo_name": "teorth/symmetric_project",
+      "remote_url": "https://github.com/teorth/symmetric_project.git",
+      "indexed_commit_sha": "10b21714fafe655add33efffa5e68ef8cbb068bd",
+      "disk_head_sha": "10b21714fafe655add33efffa5e68ef8cbb068bd",
+      "disk_commit_date": "2023-11-12",
+      "lean_toolchain": "leanprover/lean4:v4.2.0-rc1",
+      "file_count": 31,
+      "total_declarations": 219,
+      "clean_theorems": 171,
+      "multihop_nontrivial": 31,
+      "top_domains": [
+        {
+          "domain": "Geometry",
+          "count": 97
+        },
+        {
+          "domain": "Other",
+          "count": 27
+        },
+        {
+          "domain": "Analysis",
+          "count": 20
+        }
+      ],
+      "by_split": {
+        "train": 171
+      },
+      "by_hop": {
+        "0_hop": 83,
+        "1_hop": 30,
+        "2_3_hop": 30,
+        "4_8_hop": 16,
+        "9p_hop": 12
+      },
+      "by_difficulty": {
+        "hard": 30,
+        "easy": 38,
+        "medium": 59,
+        "trivial": 23,
+        "very_hard": 21
+      }
+    },
+    {
+      "build_id": 64,
+      "corpus_group": "teorth",
+      "repo_name": "teorth/erdosproblems",
+      "remote_url": "https://github.com/teorth/erdosproblems.git",
+      "indexed_commit_sha": "bfc2381fd7300aad307d8899f26c81c616edbec8",
+      "disk_head_sha": "b61e2a6fff7d59646405fc108dd0fd0027d462cb",
+      "disk_commit_date": "2026-12-09",
+      "lean_toolchain": "unknown",
+      "file_count": 0,
+      "total_declarations": 0,
+      "clean_theorems": 0,
+      "multihop_nontrivial": 0,
+      "top_domains": [],
+      "by_split": {},
+      "by_hop": {},
+      "by_difficulty": {}
+    },
+    {
+      "build_id": 67,
+      "corpus_group": "teorth",
+      "repo_name": "teorth/optimizationproblems",
+      "remote_url": "https://github.com/teorth/optimizationproblems.git",
+      "indexed_commit_sha": "82efea5e49b05f002365c6fb2d52dd1a57e804ad",
+      "disk_head_sha": "c297ad014d5fa13dd3f53be2126c7a0ec8f53adf",
+      "disk_commit_date": "2026-12-08",
+      "lean_toolchain": "unknown",
+      "file_count": 0,
+      "total_declarations": 0,
+      "clean_theorems": 0,
+      "multihop_nontrivial": 0,
+      "top_domains": [],
+      "by_split": {},
+      "by_hop": {},
+      "by_difficulty": {}
+    }
+  ]
+}

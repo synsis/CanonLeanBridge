@@ -1,0 +1,294 @@
+{
+  "hypergraph_db": "/project_c20250506/251105017/yl/lean_corpus/hypergraph/hypergraph_v1.sqlite",
+  "annotations_db": "/project_c20250506/251105017/yl/lean_corpus/hypergraph/hypergraph_annotations_v1.sqlite",
+  "repo_roots": {
+    "anthropic/formal-math": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/anthropic/formal-math",
+      "commit_sha": "6bb031d7ecd6f25331359cd20e5d4333f389da9b"
+    },
+    "community/FLT": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/community/FLT",
+      "commit_sha": "9b206551518fab091d7c5170fece4e0f414646cc"
+    },
+    "community/Goedel-Prover-V2": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/community/Goedel-Prover-V2",
+      "commit_sha": "2e9036e118464aa96a8bebaf9f5b9d091aa3585c"
+    },
+    "community/PrimeNumberTheoremAnd": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/community/PrimeNumberTheoremAnd",
+      "commit_sha": "471f10c8164d59ed782680c5cd5d884e632e43c9"
+    },
+    "community/PutnamBench": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/community/PutnamBench",
+      "commit_sha": "a635813f5edf297d928f9bd5ef8324a26bdde09c"
+    },
+    "community/Seed-Prover": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/community/Seed-Prover",
+      "commit_sha": "38c59cebaf969ac259196eb091757518d5b54c67"
+    },
+    "community/Sphere-Packing-Lean": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/community/Sphere-Packing-Lean",
+      "commit_sha": "7a41cfe89a71b30479e21c1a75d67027e82f18a4"
+    },
+    "community/carleson": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/community/carleson",
+      "commit_sha": "cda88b755539ed32a86b5af7de69cd04f80750e0"
+    },
+    "google/formal-conjectures": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-conjectures",
+      "commit_sha": "599cfdfc8758de33186b134b3da34563305b7e9c"
+    },
+    "google/formal-papers": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers",
+      "commit_sha": "91adefe6461210c45db016e24d90cbff62062886"
+    },
+    "google-deepmind/formal-papers-1500s": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-1500s",
+      "commit_sha": "a49f5de47324c73e3a38fdb9ba207ad3d5e37c66"
+    },
+    "google-deepmind/formal-papers-1600s": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-1600s",
+      "commit_sha": "a2533c9edb3492c9cf3045e0582d6b6122f28ee6"
+    },
+    "google-deepmind/formal-papers-1700s": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-1700s",
+      "commit_sha": "b1e3dfc050440e6ebfefd17ae326a4163fd27468"
+    },
+    "google-deepmind/formal-papers-1800s": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-1800s",
+      "commit_sha": "7857b1c3623547b02dc8e472f6eeb6be57127f64"
+    },
+    "google-deepmind/formal-papers-1900s": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-1900s",
+      "commit_sha": "118d8141b2178555683afb5b45fc2494582ee1e3"
+    },
+    "google-deepmind/formal-papers-1910s": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-1910s",
+      "commit_sha": "96058be6e80094c6c7df73dab8b12ff80f8e00a1"
+    },
+    "google-deepmind/formal-papers-1920s": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-1920s",
+      "commit_sha": "6e76d892bb0e04cd5a25474c12017cb676bcd207"
+    },
+    "google-deepmind/formal-papers-1930s": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-1930s",
+      "commit_sha": "2c6f4c640b8b4476e33b6a16f192b2d7f719846b"
+    },
+    "google-deepmind/formal-papers-1940s": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-1940s",
+      "commit_sha": "6a915694333b15777301311d60ef9cdfc3259baf"
+    },
+    "google-deepmind/formal-papers-1950s": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-1950s",
+      "commit_sha": "246fa7c2bb8732909f4470416ec3585868e5aa2e"
+    },
+    "google-deepmind/formal-papers-1960s": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-1960s",
+      "commit_sha": "5bd503d0d8dc448bfcef1d1c00b699ef909ef390"
+    },
+    "google-deepmind/formal-papers-1970s": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-1970s",
+      "commit_sha": "e0f57c3436928fd9e46200c30cff43fab4378a17"
+    },
+    "google-deepmind/formal-papers-1980s": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-1980s",
+      "commit_sha": "b1afa63019f3e5dfa6d504b8027203fa4c617967"
+    },
+    "google-deepmind/formal-papers-1990s": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-1990s",
+      "commit_sha": "b7d574de39a34abc00f1770daaf1a3cda42aa588"
+    },
+    "google-deepmind/formal-papers-2000": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-2000",
+      "commit_sha": "73e6f75e0a15d451610945b21d6dfc7932efaa57"
+    },
+    "google-deepmind/formal-papers-2001": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-2001",
+      "commit_sha": "3ee79061ba12c2bb12830076bc77b23c5e0c3fdb"
+    },
+    "google-deepmind/formal-papers-2002": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-2002",
+      "commit_sha": "d094cce4294edbe082ba961c4bfffc83d34253d4"
+    },
+    "google-deepmind/formal-papers-2003": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-2003",
+      "commit_sha": "6d15decc6cf69f74a7602cd03658a45daee55fe0"
+    },
+    "google-deepmind/formal-papers-2004": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-2004",
+      "commit_sha": "7e49e8b85c697f4a34af3ca8995153abd9ec0f49"
+    },
+    "google-deepmind/formal-papers-2005": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-2005",
+      "commit_sha": "652a0aa3789797ea6e9a5fe0b15efe837a1cb026"
+    },
+    "google-deepmind/formal-papers-2006": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-2006",
+      "commit_sha": "757af3fad4131864cc573886de10914df312bbda"
+    },
+    "google-deepmind/formal-papers-2007": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-2007",
+      "commit_sha": "e2df9586ada391360da4a14ac17f3db7b861f13e"
+    },
+    "google-deepmind/formal-papers-2008": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-2008",
+      "commit_sha": "f350ee0841943bc3517626f0c3b6fc75730b0f26"
+    },
+    "google-deepmind/formal-papers-2009": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-2009",
+      "commit_sha": "984392471057eaae920a53ee1d17efe5a0e58224"
+    },
+    "google-deepmind/formal-papers-2010": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-2010",
+      "commit_sha": "fce07941ab404b8455757e9f1cc73bd5e43565b3"
+    },
+    "google-deepmind/formal-papers-2011": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-2011",
+      "commit_sha": "21319a761c2cd4756ca2b5c301849058c6bc8737"
+    },
+    "google-deepmind/formal-papers-2012": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-2012",
+      "commit_sha": "8fd37c9adafdec579e1d0cce4bcc3e158d14b907"
+    },
+    "google-deepmind/formal-papers-2013": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-2013",
+      "commit_sha": "550824a976dc26769b432fc5d66efff5976c7eb6"
+    },
+    "google-deepmind/formal-papers-2014": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-2014",
+      "commit_sha": "ebc9ccaf8547b33b47219f47a4171d6a061847c5"
+    },
+    "google-deepmind/formal-papers-2015": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-2015",
+      "commit_sha": "86526e0c537b5df6b755a4ef734b7e76619cf309"
+    },
+    "google-deepmind/formal-papers-2016": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-2016",
+      "commit_sha": "3d3df5b702825f17f4224e2964643138b20abd8e"
+    },
+    "google-deepmind/formal-papers-2017": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-2017",
+      "commit_sha": "694903d867ac6dd71a1f6e1deead8a460dfb68af"
+    },
+    "google-deepmind/formal-papers-2018": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-2018",
+      "commit_sha": "f049b067bc61c28892c6aa83ca78c45e88ed4389"
+    },
+    "google-deepmind/formal-papers-2019": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-2019",
+      "commit_sha": "9274a67ceb38922703dd3db367e7e84302c83026"
+    },
+    "google-deepmind/formal-papers-2020": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-2020",
+      "commit_sha": "342492a20651e670a8f1390efded7cc0f9f37a10"
+    },
+    "google-deepmind/formal-papers-2021": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-2021",
+      "commit_sha": "d4ca9d07245d647a7eda14468002f2cd8b870042"
+    },
+    "google-deepmind/formal-papers-2022": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-2022",
+      "commit_sha": "52d0e0da7256318b16298f175e93b54a529e2bbd"
+    },
+    "google-deepmind/formal-papers-2023": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-2023",
+      "commit_sha": "1e4c7d23e361139bdff36f2cbcafacf8fba34ad2"
+    },
+    "google-deepmind/formal-papers-2024": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-2024",
+      "commit_sha": "f54240219dccbd2a3aeddb0ced92be0e4e48a41e"
+    },
+    "google-deepmind/formal-papers-2025": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-2025",
+      "commit_sha": "9723d7c647bd42b3c8f451f3913d535195da94a2"
+    },
+    "google-deepmind/formal-papers-2026": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-2026",
+      "commit_sha": "8cd73ceae7ea5b64c09aafdc37ce69971b5175cc"
+    },
+    "google-deepmind/formal-papers-pre1500": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/google/formal-papers-shards/formal-papers-pre1500",
+      "commit_sha": "ff987f67291105abf3ad9b80a7748a1f9044f1a9"
+    },
+    "hunyuan/Hyra-results": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/hunyuan/Hyra-results",
+      "commit_sha": "c418ac717723e5d85bbfc80aa9e24d126dfe947a"
+    },
+    "hunyuan/hym140_hy4_trajectories": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/hunyuan/hym140_hy4_trajectories",
+      "commit_sha": "unknown"
+    },
+    "moonshot_numina/CombiBench": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/moonshot_numina/CombiBench",
+      "commit_sha": "c67e4213597b1477351d9ef5ca37fb622084cc78"
+    },
+    "moonshot_numina/Kimina-Prover-Preview": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/moonshot_numina/Kimina-Prover-Preview",
+      "commit_sha": "7abd61a5d9861bf5c15b195c216c1bb233ac32e4"
+    },
+    "moonshot_numina/LeanGeo": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/moonshot_numina/LeanGeo",
+      "commit_sha": "9212b89ef0cb08adb049b32f6332a1f2b9e551ab"
+    },
+    "moonshot_numina/kimina-lean-server": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/moonshot_numina/kimina-lean-server",
+      "commit_sha": "fb2393de3461db35eda4c714e3fd21187e92ec90"
+    },
+    "moonshot_numina/kimina-prover-rl": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/moonshot_numina/kimina-prover-rl",
+      "commit_sha": "e16b605e8186614c685875c9b57eb19e841b521a"
+    },
+    "moonshot_numina/numina-lean-agent": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/moonshot_numina/numina-lean-agent",
+      "commit_sha": "1c9af8a52e715f22fede766425ba3d3b95526132"
+    },
+    "openai/math": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/openai/math",
+      "commit_sha": "231fff3d84657fd4e36282e32c099d048bbe6b68"
+    },
+    "teorth/IEANTN": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/teorth/IEANTN",
+      "commit_sha": "4563935db55f7193adc59793fb1e29430e635130"
+    },
+    "teorth/analysis": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/teorth/analysis",
+      "commit_sha": "554b68e71ada4b4af7d48e860179a67400fc4ec7"
+    },
+    "teorth/equational_theories": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/teorth/equational_theories",
+      "commit_sha": "8328d7670ca8db44e00e33bd0e484853d8409bdf"
+    },
+    "teorth/erdosproblems": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/teorth/erdosproblems",
+      "commit_sha": "bfc2381fd7300aad307d8899f26c81c616edbec8"
+    },
+    "teorth/estimate_tools": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/teorth/estimate_tools",
+      "commit_sha": "5e96894c15547821647e1fbacc5cd73c97facc1b"
+    },
+    "teorth/expdb": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/teorth/expdb",
+      "commit_sha": "b6152785cc500eb1cb893d6799883d1f5aaff41b"
+    },
+    "teorth/optimizationproblems": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/teorth/optimizationproblems",
+      "commit_sha": "82efea5e49b05f002365c6fb2d52dd1a57e804ad"
+    },
+    "teorth/pfr": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/teorth/pfr",
+      "commit_sha": "33488bffbe72da5f8939701e89d1ccc0d6954ce6"
+    },
+    "teorth/sendov": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/teorth/sendov",
+      "commit_sha": "1ddea92d89f951a0a7cbbffa6c267cf7e6640b1d"
+    },
+    "teorth/symmetric_project": {
+      "root_path": "/project_c20250506/251105017/yl/lean_corpus/repos/teorth/symmetric_project",
+      "commit_sha": "10b21714fafe655add33efffa5e68ef8cbb068bd"
+    },
+    "synsis/CanonLeanBridge": {
+      "root_path": "/project_c20250506/251105017/yl/lean_harvest/CanonLeanBridge",
+      "commit_sha": "1f38652753f16ecb5568af68874988eee138a073"
+    }
+  }
+}

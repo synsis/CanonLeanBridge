@@ -1,0 +1,24 @@
+{
+  "train_nodes": 15908819,
+  "full_nodes": 17243506,
+  "hypergraph_train_only": {
+    "edges_file": "/project_c20250506/251105017/yl/lean_harvest/dataset_v1/hypergraph_release/hypergraph_train_only/edges_train_only.tsv.gz",
+    "decl_to_decl_edges": 32073837,
+    "by_tier": {
+      "local_file": 29108529,
+      "imported_module": 2965308
+    },
+    "val_test_open_nodes": 0,
+    "cross_split_edges": 0
+  },
+  "hypergraph_full": {
+    "edges_file": "/project_c20250506/251105017/yl/lean_harvest/dataset_v1/hypergraph_release/hypergraph_full/edges_full.tsv.gz",
+    "decl_to_decl_edges": 35027709,
+    "by_tier": {
+      "local_file": 31484988,
+      "imported_module": 3542721
+    },
+    "dropped_from_train_only": 2953872
+  },
+  "elapsed_s": 129.4
+}
