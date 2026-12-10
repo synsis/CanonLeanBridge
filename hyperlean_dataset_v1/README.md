@@ -6,7 +6,7 @@ One unified Lean 4 proof dataset + hypergraph across **72 builds / 17,243,506 de
 - `train.jsonl.gz` — Full `train` split (includes `verified_proof`, `clean_source_proof`, and explicitly tagged `partial_sorry_or_axiom`).
 - `val.jsonl.gz` — Full `val` split (strictly clean; **zero** `sorry`, **zero** custom/transitive axiom taint).
 - `test.jsonl.gz` — Full `test` split (strictly clean; **zero** `sorry`, **zero** custom/transitive axiom taint).
-- `val_balanced_1000.jsonl` & `test_balanced_1000.jsonl` — 100% Lean 4 `v4.36.0` kernel-pre-verified balanced benchmarks (10 domains × 100/domain, `33 easy / 34 medium / 33 hard`, zero `rfl`, inline `header` + `gold_full_text` + `cone_premises`).
+- `val_balanced_1000.jsonl` (1,000 items, 65 papers) & `test_balanced_1000.jsonl` (1,000 items, 64 papers) — 100% Lean 4 `v4.36.0` kernel-pre-verified balanced benchmarks across 10 domains & 3 difficulty tiers (`easy/medium/hard`, zero `rfl`/`sorry`, pure index-only 26-tag schema resolved locally via `loader.py`).
 - `open_conjectures_unsolved.jsonl` — **1,902** true unsolved mathematical open problems (`@[category research open]` + `sorry`).
 - `conjectures_math_solved_unformalized.jsonl` — **2,060** mathematically proved theorems whose Lean 4 proof is not yet formalized (`@[category research solved]` + `sorry`).
 - `conjectures_math_solved_formalized.jsonl` — **139** mathematically proved theorems with complete Lean 4 proofs (`@[category research solved]`, zero `sorry`).

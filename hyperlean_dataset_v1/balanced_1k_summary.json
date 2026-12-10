@@ -1,58 +1,61 @@
 {
   "val": {
     "split": "val",
-    "total": 344,
+    "total": 1000,
     "by_domain": {
-      "Algebra": 51,
-      "Analysis": 40,
-      "Combinatorics": 22,
-      "Geometry": 24,
-      "GraphTheory": 29,
-      "Logic": 46,
-      "NumberTheory": 34,
-      "Optimization": 21,
-      "Probability": 33,
-      "Topology": 44
+      "Algebra": 116,
+      "Analysis": 101,
+      "Combinatorics": 100,
+      "Geometry": 93,
+      "GraphTheory": 100,
+      "Logic": 100,
+      "NumberTheory": 100,
+      "Optimization": 90,
+      "Probability": 100,
+      "Topology": 100
     },
     "by_difficulty": {
-      "easy": 124,
-      "hard": 102,
-      "medium": 118
+      "easy": 335,
+      "hard": 316,
+      "medium": 349
     },
     "by_hop_bucket": {
-      "2_3_hop": 186,
-      "4_8_hop": 139,
-      "9p_hop": 19
+      "2_3_hop": 516,
+      "4_8_hop": 375,
+      "1_hop": 48,
+      "9p_hop": 57,
+      "0_hop": 4
     },
-    "distinct_papers": 60,
-    "elapsed_s": 367.8
+    "distinct_papers": 65,
+    "elapsed_s": 420.6
   },
   "test": {
     "split": "test",
-    "total": 450,
+    "total": 1000,
     "by_domain": {
-      "Algebra": 38,
-      "Analysis": 56,
-      "Combinatorics": 54,
-      "Geometry": 41,
-      "GraphTheory": 59,
-      "Logic": 6,
-      "NumberTheory": 59,
-      "Optimization": 29,
-      "Probability": 46,
-      "Topology": 62
+      "Algebra": 115,
+      "Analysis": 113,
+      "Combinatorics": 112,
+      "Geometry": 108,
+      "GraphTheory": 100,
+      "Logic": 58,
+      "NumberTheory": 96,
+      "Optimization": 98,
+      "Probability": 100,
+      "Topology": 100
     },
     "by_difficulty": {
-      "easy": 144,
-      "hard": 149,
-      "medium": 157
+      "easy": 356,
+      "hard": 302,
+      "medium": 342
     },
     "by_hop_bucket": {
-      "9p_hop": 36,
-      "2_3_hop": 247,
-      "4_8_hop": 167
+      "2_3_hop": 550,
+      "4_8_hop": 336,
+      "1_hop": 42,
+      "9p_hop": 72
     },
-    "distinct_papers": 70,
-    "elapsed_s": 605.3
+    "distinct_papers": 64,
+    "elapsed_s": 308.0
   }
 }
