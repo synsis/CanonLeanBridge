@@ -15,47 +15,48 @@
       "Topology": 100
     },
     "by_difficulty": {
-      "easy": 335,
-      "hard": 316,
-      "medium": 349
+      "easy": 345,
+      "hard": 308,
+      "medium": 347
     },
     "by_hop_bucket": {
-      "2_3_hop": 516,
-      "4_8_hop": 375,
+      "2_3_hop": 529,
+      "4_8_hop": 362,
       "1_hop": 48,
       "9p_hop": 57,
       "0_hop": 4
     },
-    "distinct_papers": 65,
-    "elapsed_s": 420.6
+    "distinct_papers": 64,
+    "logic_papers": 2
   },
   "test": {
     "split": "test",
     "total": 1000,
     "by_domain": {
-      "Algebra": 115,
-      "Analysis": 113,
-      "Combinatorics": 112,
-      "Geometry": 108,
+      "Algebra": 106,
+      "Analysis": 100,
+      "Combinatorics": 100,
+      "Geometry": 100,
       "GraphTheory": 100,
-      "Logic": 58,
+      "Logic": 100,
       "NumberTheory": 96,
       "Optimization": 98,
       "Probability": 100,
       "Topology": 100
     },
     "by_difficulty": {
-      "easy": 356,
-      "hard": 302,
-      "medium": 342
+      "easy": 346,
+      "hard": 298,
+      "medium": 356
     },
     "by_hop_bucket": {
-      "2_3_hop": 550,
-      "4_8_hop": 336,
-      "1_hop": 42,
-      "9p_hop": 72
+      "2_3_hop": 543,
+      "4_8_hop": 365,
+      "9p_hop": 72,
+      "1_hop": 18,
+      "0_hop": 2
     },
-    "distinct_papers": 64,
-    "elapsed_s": 308.0
+    "distinct_papers": 63,
+    "logic_papers": 2
   }
 }
