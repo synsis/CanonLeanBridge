@@ -12,7 +12,7 @@
 | :--- | :--- | :--- |
 | [`hyperlean_dataset_v1/`](./hyperlean_dataset_v1/) | **HyperLean Unified Tagged Dataset v1 & Dual Hypergraphs** | 72 builds, **17,243,506** declarations, leak-free $\mathcal{H}_{\text{train}}$ (32.07M edges) & $\mathcal{H}_{\text{full}}$ (35.03M edges), balanced 1,000-theorem Lean 4 `v4.36.0` benchmarks (`val_balanced_1000` / `test_balanced_1000`), **1,844** live-audited open conjectures, **416** RL pool problems, and HyperLean `v1` retrieval companion & benchmark results. |
 | [`proofs/`](./proofs/) | **Certified Cross-Library Proof Bridges & Refutations** | **202** self-contained Lean 4 bridge modules (**203** `.lean` files) connecting `openai/math`, `anthropics/formal-math`, and `google-deepmind/formal-papers` to `google-deepmind/formal-conjectures` with strict standard-axiom verification. |
-| [`discharges/`](./discharges/) | **Formal-Papers `PaperLib` Megatheorem Discharges** | **6** verified discharge modules (`PaperLib_BellSubalgebras`, `PaperLib_HavivRegev`, `PaperLib_HyperbolicProjectionHierarchy`, `PaperLib_KeuschOneTwoThree`, `PaperLib_ModuloFactor`, `PaperLib_RosserStaleCorollaries`). |
+| [`discharges/`](./discharges/) | **Formal-Papers `PaperLib` Megatheorem Discharges** | **7** verified discharge modules (`PaperLib_BellSubalgebras`, `PaperLib_HavivRegev`, `PaperLib_HyperbolicProjectionHierarchy`, `PaperLib_KeuschOneTwoThree`, `PaperLib_ModuloFactor`, `PaperLib_MurphyIsoscelesPrimeField`, `PaperLib_RosserStaleCorollaries`). |
 | [`records/`](./records/) | **World-Record Optimization Constant Certificates** | **2** end-to-end Lean 4 `v4.36.0` kernel certificates: [`WorldRecord_C1a`](./records/WorldRecord_C1a/) ($C_{1a} < 1.502664613357246$) and [`WorldRecord_C1b`](./records/WorldRecord_C1b/) ($C_{1b} < 0.380855629031484898$, Erdős #36). |
 
 ---
@@ -95,7 +95,7 @@ CanonLeanBridge/
 ├── records/
 │   ├── WorldRecord_C1a/       # Certified C1a < 1.502664613357246 (Lean 4 v4.36.0)
 │   └── WorldRecord_C1b/       # Certified C1b < 0.380855629031484898 (Erdős #36, Lean 4 v4.36.0)
-├── discharges/                # 6 verified PaperLib megatheorem discharge modules
+├── discharges/                # 7 verified PaperLib megatheorem discharge modules
 ├── proofs/                    # 202 certified cross-library bridge modules (203 .lean files; Wave 1–3 highlights below)
 │   ├── BarkerSequenceEven/          # Certified closure of even-length Barker sequences (barker_conjecture.variants.even)
 │   ├── Green84_Golay/               # Certified disproof of Golay's merit factor conjecture (green_84.variants.golay)
