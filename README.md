@@ -1,8 +1,25 @@
 # CanonLeanBridge
 
-**Certified Cross-Library Proof Bridges for Formal Mathematics in Lean 4.**
+**Certified Cross-Library Proof Bridges, World-Record Lean 4 Certificates, and the HyperLean Multi-Corpus Proof Hypergraph Release.**
 
-`CanonLeanBridge` collects self-contained, Lean 4 kernel-verified interface transport proofs and refutations connecting independently formalized frontier proof libraries (such as [`openai/math`](https://github.com/openai/math) and [`anthropics/formal-math`](https://github.com/anthropics/formal-math)) with Mathlib lemmas to close or refute previously unlinked targets in [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures).
+> **Companion Code & Paper Repository:** Training, canonical Lean 4 verification, and **HyperLean** subgoal-driven hypergraph retrieval code live in [`synsis/hyperlean`](https://github.com/synsis/hyperlean).
+
+## Repository Overview
+
+`CanonLeanBridge` hosts four Lean 4 open-source artifact collections:
+
+| Directory | Contents | Highlights |
+| :--- | :--- | :--- |
+| [`hyperlean_dataset_v1/`](./hyperlean_dataset_v1/) | **HyperLean Unified Tagged Dataset v1 & Dual Hypergraphs** | 72 builds, **17,243,506** declarations, leak-free $\mathcal{H}_{\text{train}}$ (32.07M edges) & $\mathcal{H}_{\text{full}}$ (35.03M edges), balanced 1,000-theorem Lean 4 `v4.36.0` benchmarks (`val_balanced_1000` / `test_balanced_1000`), **1,844** live-audited open conjectures, **416** RL pool problems, and HyperLean `v1` retrieval companion & benchmark results. |
+| [`proofs/`](./proofs/) | **Certified Cross-Library Proof Bridges & Refutations** | **202** self-contained Lean 4 bridge modules (**203** `.lean` files) connecting `openai/math`, `anthropics/formal-math`, and `google-deepmind/formal-papers` to `google-deepmind/formal-conjectures` with strict standard-axiom verification. |
+| [`discharges/`](./discharges/) | **Formal-Papers `PaperLib` Megatheorem Discharges** | **6** verified discharge modules (`PaperLib_BellSubalgebras`, `PaperLib_HavivRegev`, `PaperLib_HyperbolicProjectionHierarchy`, `PaperLib_KeuschOneTwoThree`, `PaperLib_ModuloFactor`, `PaperLib_RosserStaleCorollaries`). |
+| [`records/`](./records/) | **World-Record Optimization Constant Certificates** | **2** end-to-end Lean 4 `v4.36.0` kernel certificates: [`WorldRecord_C1a`](./records/WorldRecord_C1a/) ($C_{1a} < 1.502664613357246$) and [`WorldRecord_C1b`](./records/WorldRecord_C1b/) ($C_{1b} < 0.380855629031484898$, Erdős #36). |
+
+---
+
+## Certified Proofs & Refutations
+
+`CanonLeanBridge` collects self-contained, Lean 4 kernel-verified interface transport proofs and refutations connecting independently formalized frontier proof libraries (such as [`openai/math`](https://github.com/openai/math), [`anthropics/formal-math`](https://github.com/anthropics/formal-math), and [`google-deepmind/formal-papers`](https://github.com/google-deepmind/formal-papers)) with Mathlib lemmas to close or refute previously unlinked targets in [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures).
 
 Every folder under `proofs/` explicitly documents:
 1. **Exact Target(s):** Commit SHA, file/line links, and status tag in `formal-conjectures`.
@@ -10,11 +27,7 @@ Every folder under `proofs/` explicitly documents:
 3. **Our Contribution vs. Upstream Credit:** Clear separation between upstream mathematical proofs (credited with exact SHAs & Apache-2.0 licenses) and our cross-library discovery, definition/interface transport, missing edge-case proofs, derived variants, and independent kernel/axiom verification.
 4. **Reproducible Kernel Certificate:** `#print axioms` strictly $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$ (zero `sorryAx`, zero custom `axiom`, zero `native_decide`) plus one-command `./verify.sh`.
 
----
-
-## Certified Proofs & Refutations
-
-**Current certified count:** **41 bridge modules across 39 `FormalConjectures` files — 71 certified `research` theorems** (`10 research open` + `61 research solved`, plus 1 `textbook` + 2 `API` theorems; all kernel-verified in Lean `v4.34.1`/`v4.36.0` with strictly `[propext, Classical.choice, Quot.sound]`).
+**Archive count:** **202** self-contained bridge modules (**203** `.lean` files) under [`proofs/`](./proofs/). The table below highlights the initial Wave 1–3 catalog of 41 bridge modules (71 `research` theorems: `10 research open` + `61 research solved`, plus 1 `textbook` + 2 `API` theorems; all kernel-verified in Lean `v4.34.1`/`v4.36.0` with strictly `[propext, Classical.choice, Quot.sound]`); additional modules are indexed directly inside `proofs/<Module>/SUMMARY.md`.
 
 | Folder | Target (`google-deepmind/formal-conjectures`, `e1528c85`) | Upstream Lean Source(s) Composed | What We Discovered & Added (Our Bridge Contribution) | Outcome & Axioms (`v4.34.1`) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -70,7 +83,20 @@ Every folder under `proofs/` explicitly documents:
 CanonLeanBridge/
 ├── README.md                  # Master catalog, composition summary, and certificates
 ├── LICENSE                    # Apache-2.0
-├── proofs/
+├── hyperlean_dataset_v1/      # HyperLean v1 72-build / 17.24M-decl dataset, dual hypergraphs, balanced 1K benchmarks, retrieval stats
+│   ├── README.md              # Dataset schema, dual hypergraphs, retrieval companion & benchmark results
+│   ├── CORPUS_MANIFEST.json   # Provenance-locked 72-build manifest with exact commit SHAs
+│   ├── val_balanced_1000.jsonl / test_balanced_1000.jsonl  # 1,000 + 1,000 Lean 4 v4.36.0 verified index-only benchmarks
+│   ├── open_conjectures_unsolved.jsonl  # 1,844 live-audited open conjectures
+│   ├── rl_train_pool_index.jsonl        # 416 verified multi-hop RL training items
+│   ├── retrieval_stats.json             # HyperLean v1 derived index & benchmark metadata
+│   ├── loader.py              # Zero-boilerplate dynamic sample assembler (CPT / Cone-SFT / RL)
+│   └── hypergraph_release/    # Strictly leak-free train-only (32.07M edges) & full (35.03M edges) hypergraph metadata
+├── records/
+│   ├── WorldRecord_C1a/       # Certified C1a < 1.502664613357246 (Lean 4 v4.36.0)
+│   └── WorldRecord_C1b/       # Certified C1b < 0.380855629031484898 (Erdős #36, Lean 4 v4.36.0)
+├── discharges/                # 6 verified PaperLib megatheorem discharge modules
+├── proofs/                    # 202 certified cross-library bridge modules (203 .lean files; Wave 1–3 highlights below)
 │   ├── BarkerSequenceEven/          # Certified closure of even-length Barker sequences (barker_conjecture.variants.even)
 │   ├── Green84_Golay/               # Certified disproof of Golay's merit factor conjecture (green_84.variants.golay)
 │   ├── Erdos508_HadwigerNelson/     # Certified Hadwiger-Nelson lower bound ≥ 5 (HadwigerNelsonAtLeastFive)

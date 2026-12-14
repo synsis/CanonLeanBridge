@@ -1,0 +1,109 @@
+{
+  "companion_repo": "https://github.com/synsis/hyperlean",
+  "release_version": "v1",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "derived_indices": {
+    "lean_names_v1": {
+      "builder": "hyperlean/eval/canonical_names.py",
+      "schema": "names(family TEXT, did INTEGER)",
+      "indexed_declarations": 17243506,
+      "approx_size_mb": 1194.6,
+      "features": [
+        "canonical_family_lookup",
+        "order_independent_subword_jaccard_fallback"
+      ]
+    },
+    "lean_statements_v1": {
+      "builder": "hyperlean/eval/statement_search.py",
+      "schema": "statements(did INTEGER PRIMARY KEY, full_key BLOB, goal_key BLOB) + statement_views(key BLOB, did INTEGER, kind TEXT)",
+      "indexed_statements": 2999249,
+      "indexed_statement_views": 5669933,
+      "approx_size_mb": 606.7,
+      "features": [
+        "alpha_normalized_full_and_goal_keys",
+        "multi_view_symmetry_inequality_iff_coercion_forall_normalization",
+        "relaxed_conclusion_skeleton_fts_reranking",
+        "visibility_verified_one_line_proof_sketch",
+        "upstream_import_dag_and_imported_env_library_search",
+        "interactive_lean_subgoal_probing_with_decoupled_lookup_turns"
+      ]
+    }
+  },
+  "zero_llm_statement_probe_audit_2k": {
+    "datasets": ["val_balanced_1000.jsonl", "test_balanced_1000.jsonl"],
+    "total_problems": 2000,
+    "completed": 2000,
+    "lean_applicable_candidate_found": 1781,
+    "lean_applicable_rate": 0.8905,
+    "direct_apply_assumption_pass": 74,
+    "direct_pass_rate": 0.037,
+    "direct_pass_breakdown": {
+      "val": 45,
+      "test": 29,
+      "local_file_lemmas": 62,
+      "library_lemmas": 12
+    }
+  },
+  "test_balanced_1000_verified_results": {
+    "known_wrong_name_decl_ids": [2740589, 3377605, 1665808, 1665812],
+    "runs": [
+      {
+        "model": "DeepSeek-V4.1-Flash",
+        "mode": "bare",
+        "pass_at_1": 0.6368,
+        "easy_p1": 0.8244,
+        "medium_p1": 0.6966,
+        "hard_p1": 0.3473,
+        "pass_at_4": 0.7890
+      },
+      {
+        "model": "Kimi-K3.1",
+        "mode": "bare",
+        "pass_at_1": 0.7445,
+        "easy_p1": 0.8960,
+        "medium_p1": 0.7837,
+        "hard_p1": 0.5218,
+        "pass_at_4": 0.8600
+      },
+      {
+        "model": "Kimi-K3.1",
+        "mode": "interactive_lean_no_retrieval",
+        "pass_at_1": 0.9380,
+        "solved": 938,
+        "total": 1000,
+        "easy_p1": 0.9913,
+        "medium_p1": 0.9663,
+        "hard_p1": 0.8423,
+        "hard_solved": 251,
+        "hard_total": 298,
+        "lean_probe_calls": 2013,
+        "probe_cap_hits": 135
+      },
+      {
+        "model": "Kimi-K3.1",
+        "mode": "hyperlean_v1_subgoal_retrieval",
+        "pass_at_1": 0.9730,
+        "solved": 973,
+        "total": 1000,
+        "easy_p1": 0.9942,
+        "medium_p1": 0.9860,
+        "hard_p1": 0.9329,
+        "hard_solved": 278,
+        "hard_total": 298,
+        "mean_turns": 3.11,
+        "lean_probe_calls": 1387,
+        "probe_cap_hits": 33,
+        "hard_lean_probe_calls": 667,
+        "hard_probe_cap_hits": 25,
+        "paired_vs_interactive_lean_wins": 42,
+        "paired_vs_interactive_lean_losses": 7,
+        "paired_vs_interactive_lean_mcnemar_p": 3.63e-07,
+        "paired_hard_mcnemar_p": 1.43e-05,
+        "bare_0_of_4_rescued": 117,
+        "bare_0_of_4_total": 140,
+        "bare_4_of_4_lost": 0,
+        "bare_4_of_4_total": 612
+      }
+    ]
+  }
+}
